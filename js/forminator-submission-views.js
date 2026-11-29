@@ -3,17 +3,17 @@
  * Copyright 2019 Incsub (https://incsub.com)
  * Licensed under GPL v3 (http://www.gnu.org/licenses/gpl-3.0.html)
  */
-function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
 function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 (function () {
   'use strict';
@@ -126,9 +126,11 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     // Shared event helpers. Every registered listener is removed on destroy.
     function listen(target, type, handler, options) {
       target.addEventListener(type, handler, options);
-      context.listeners.push(function () {
+      var remove = function remove() {
         return target.removeEventListener(type, handler, options);
-      });
+      };
+      context.listeners.push(remove);
+      return remove;
     }
     function delegate(type, targetSelector, handler) {
       context.listen(context.view, type, function (event) {
@@ -158,6 +160,142 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 (function () {
   'use strict';
 
+  FUI._submissionViews.tableLifecycle = function (context) {
+    function listenTable(target, type, handler, options) {
+      context.tableListeners.push(context.listen(target, type, handler, options));
+    }
+    function captureTable() {
+      context.tableDetached = false;
+      context.originalColgroup = context.table.querySelector('colgroup');
+      context.colgroup = context.originalColgroup || document.createElement('colgroup');
+      context.originalColumns = Array.from(context.colgroup.childNodes);
+      context.originalTableStyle = context.table.getAttribute('style');
+      context.originalScrollStyle = context.scroll.getAttribute('style');
+      if (!context.originalColgroup) {
+        context.table.insertBefore(context.colgroup, context.table.tHead);
+      }
+    }
+    function releaseTable() {
+      context.tableDetached = true;
+      context.stopResizing();
+      var removed = new Set(context.tableListeners);
+      context.tableListeners.forEach(function (remove) {
+        return remove();
+      });
+      context.listeners = context.listeners.filter(function (remove) {
+        return !removed.has(remove);
+      });
+      context.tableListeners = [];
+      if (context.observer) {
+        context.observer.disconnect();
+        context.observer = null;
+      }
+      context.handleAttributes.forEach(function (attributes, handle) {
+        attributes.forEach(function (_ref) {
+          var _ref2 = _slicedToArray(_ref, 2),
+            name = _ref2[0],
+            value = _ref2[1];
+          if (null === value) {
+            handle.removeAttribute(name);
+          } else {
+            handle.setAttribute(name, value);
+          }
+        });
+      });
+      context.handleAttributes.clear();
+      context.boundHandles = new WeakSet();
+      if (context.originalColgroup) {
+        var _context$colgroup;
+        (_context$colgroup = context.colgroup).replaceChildren.apply(_context$colgroup, _toConsumableArray(context.originalColumns));
+      } else {
+        context.colgroup.remove();
+      }
+      if (null === context.originalTableStyle) {
+        context.table.removeAttribute('style');
+      } else {
+        context.table.setAttribute('style', context.originalTableStyle);
+      }
+      context.scroll.removeAttribute('data-scrollable');
+      context.scroll.removeAttribute('data-content-behind');
+      if (null === context.originalScrollStyle) {
+        context.scroll.removeAttribute('style');
+      } else {
+        context.scroll.setAttribute('style', context.originalScrollStyle);
+      }
+    }
+    function observeTable() {
+      context.listenTable(context.scroll, 'scroll', context.updateScrollState, {
+        passive: true
+      });
+      if ('function' === typeof window.ResizeObserver) {
+        context.observer = new window.ResizeObserver(context.updateLayout);
+        context.observer.observe(context.scroll);
+      } else {
+        context.listenTable(window, 'resize', context.updateLayout);
+      }
+    }
+    function reconnectTable() {
+      var table = context.view.querySelector('table');
+      var scroll = context.view.querySelector(context.selector + 'scroll');
+      if (!table || !table.tHead || !table.tHead.rows.length || !scroll || !scroll.contains(table)) {
+        if (!context.tableDetached && !context.view.contains(context.table)) {
+          context.releaseTable();
+        }
+        return false;
+      }
+      if (table === context.table && scroll === context.scroll && !context.tableDetached) {
+        return true;
+      }
+
+      // Only stable, unique field IDs can carry preferences across a new schema.
+      var preferences = new Map();
+      var duplicates = new Set();
+      context.headers.filter(context.isDataColumn).forEach(function (header) {
+        var id = header.dataset.fieldId;
+        if (id) {
+          if (preferences.has(id)) {
+            duplicates.add(id);
+          }
+          preferences.set(id, {
+            hidden: header.hidden,
+            width: context.widths.get(header)
+          });
+        }
+      });
+      context.releaseTable();
+      context.table = table;
+      context.scroll = scroll;
+      context.widths.clear();
+      context.captureTable();
+      var headers = Array.from(table.tHead.rows[0].cells);
+      headers.filter(context.isDataColumn).forEach(function (header) {
+        var id = header.dataset.fieldId;
+        var matches = headers.filter(function (item) {
+          return context.isDataColumn(item) && item.dataset.fieldId === id;
+        });
+        if (id && preferences.has(id) && !duplicates.has(id) && 1 === matches.length) {
+          var preference = preferences.get(id);
+          header.hidden = preference.hidden;
+          if (undefined !== preference.width) {
+            context.widths.set(header, preference.width);
+          }
+        }
+      });
+      context.observeTable();
+      return true;
+    }
+    Object.assign(context, {
+      listenTable: listenTable,
+      captureTable: captureTable,
+      releaseTable: releaseTable,
+      observeTable: observeTable,
+      reconnectTable: reconnectTable
+    });
+  };
+})();
+(function () {
+  'use strict';
+
   if ('object' !== _typeof(window.FUI)) {
     window.FUI = {};
   }
@@ -173,6 +311,23 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       }
     }
     function syncLoadingRegions() {
+      // Release detached AJAX content instead of retaining disabled old controls.
+      context.loadingRegions.forEach(function (inert, region) {
+        if (!context.view.contains(region)) {
+          if (null === inert) {
+            region.removeAttribute('inert');
+          } else {
+            region.setAttribute('inert', inert);
+          }
+          context.loadingRegions["delete"](region);
+        }
+      });
+      context.loadingControls.forEach(function (disabled, control) {
+        if (!context.view.contains(control)) {
+          control.disabled = disabled;
+          context.loadingControls["delete"](control);
+        }
+      });
       context.view.querySelectorAll(context.selector + 'toolbar, ' + context.selector + 'frame, ' + context.selector + 'footer').forEach(function (region) {
         if (!context.loadingRegions.has(region)) {
           context.loadingRegions.set(region, region.getAttribute('inert'));
@@ -187,13 +342,29 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       });
     }
 
-    /** Rebuild allowed notice markup; never insert parsed source nodes directly. */
-
-    /** Display restricted HTML strings or a plain-text structured error. */
-    function setError(value) {
+    /** Clear the collection, including older one- or two-block markup. */
+    function clearNotice() {
       if (context.destroyed) {
         return false;
       }
+      var containers = context.view.querySelectorAll('[data-view-notice], [data-view-error], [data-view-success]');
+      if (!containers.length) {
+        return false;
+      }
+      containers.forEach(function (container) {
+        container.hidden = true;
+        container.textContent = '';
+        container.classList.remove('forminator-submission-views__alert', 'forminator-submission-views__alert--success', 'forminator-submission-views__alert--neutral');
+        container.classList.add('forminator-submission-views__notices');
+        container.removeAttribute('role');
+        container.removeAttribute('aria-live');
+        container.removeAttribute('aria-atomic');
+      });
+      return true;
+    }
+
+    /** Prepare safe content without changing any currently displayed notices. */
+    function createNotice(value, type) {
       var details = value && 'object' === _typeof(value) && !Array.isArray(value) ? value : {
         message: value
       };
@@ -205,36 +376,104 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       if (undefined !== link && (!text || !link || 'object' !== _typeof(link) || Array.isArray(link) || 'string' !== typeof link.url || 'string' !== typeof link.label || !link.label.trim() || undefined !== link.newTab && 'boolean' !== typeof link.newTab)) {
         return false;
       }
-      var alert = context.view.querySelector('[data-view-error]');
-      if (!alert) {
-        return false;
-      }
+      var content = document.createDocumentFragment();
       if ('string' === typeof value) {
-        var content = FUI.utils.renderNoticeHtml(text, 'forminator-submission-views__alert-link');
-        alert.hidden = !content.textContent.trim();
-        alert.replaceChildren(content);
-        return true;
-      }
-      alert.hidden = !text;
-      alert.textContent = text;
-      if (link) {
-        alert.appendChild(document.createTextNode(' '));
-        var href = FUI.utils.getSafeUrl(link.url);
-        if (href) {
-          var anchor = document.createElement('a');
-          anchor.className = 'forminator-submission-views__alert-link';
-          anchor.href = href;
-          anchor.textContent = link.label;
-          if (true === link.newTab) {
-            anchor.target = '_blank';
-            anchor.rel = 'noopener noreferrer';
+        content.appendChild(FUI.utils.renderNoticeHtml(text, 'forminator-submission-views__alert-link'));
+      } else {
+        content.appendChild(document.createTextNode(text));
+        if (link) {
+          content.appendChild(document.createTextNode(' '));
+          var href = FUI.utils.getSafeUrl(link.url);
+          if (href) {
+            var anchor = document.createElement('a');
+            anchor.className = 'forminator-submission-views__alert-link';
+            anchor.href = href;
+            anchor.textContent = link.label;
+            if (true === link.newTab) {
+              anchor.target = '_blank';
+              anchor.rel = 'noopener noreferrer';
+            }
+            content.appendChild(anchor);
+          } else {
+            content.appendChild(document.createTextNode(link.label));
           }
-          alert.appendChild(anchor);
-        } else {
-          alert.appendChild(document.createTextNode(link.label));
         }
       }
+      if (!content.textContent.trim()) {
+        return null;
+      }
+      var notice = document.createElement('div');
+      var error = 'error' === type;
+      notice.className = 'forminator-submission-views__alert';
+      notice.classList.toggle('forminator-submission-views__alert--success', 'success' === type);
+      notice.classList.toggle('forminator-submission-views__alert--neutral', 'neutral' === type);
+      notice.setAttribute('role', error ? 'alert' : 'status');
+      notice.setAttribute('aria-live', error ? 'assertive' : 'polite');
+      notice.setAttribute('aria-atomic', 'true');
+      notice.appendChild(content);
+      return notice;
+    }
+    function renderNotices(items) {
+      if (context.destroyed) {
+        return false;
+      }
+      var container = context.view.querySelector('[data-view-notice]') || context.view.querySelector('[data-view-error], [data-view-success]');
+      if (!container) {
+        return false;
+      }
+      var content = document.createDocumentFragment();
+      var _iterator = _createForOfIteratorHelper(items),
+        _step;
+      try {
+        for (_iterator.s(); !(_step = _iterator.n()).done;) {
+          var item = _step.value;
+          var notice = createNotice(item.value, item.type);
+          if (false === notice) {
+            return false;
+          }
+          if (notice) {
+            content.appendChild(notice);
+          }
+        }
+      } catch (err) {
+        _iterator.e(err);
+      } finally {
+        _iterator.f();
+      }
+      clearNotice();
+      container.hidden = !content.childNodes.length;
+      container.appendChild(content);
       return true;
+    }
+
+    /** Replace the entire collection in the supplied order. */
+    function setNotices(notices) {
+      if (!Array.isArray(notices)) {
+        return false;
+      }
+      var items = [];
+      var _iterator2 = _createForOfIteratorHelper(notices),
+        _step2;
+      try {
+        for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
+          var notice = _step2.value;
+          if (!notice || 'object' !== _typeof(notice) || Array.isArray(notice) || 'string' !== typeof notice.message || !['error', 'success', 'neutral'].includes(notice.type)) {
+            return false;
+          }
+          items.push({
+            type: notice.type,
+            value: undefined === notice.link ? notice.message : {
+              message: notice.message,
+              link: notice.link
+            }
+          });
+        }
+      } catch (err) {
+        _iterator2.e(err);
+      } finally {
+        _iterator2.f();
+      }
+      return renderNotices(items);
     }
 
     /** Temporarily disable table controls while the integration updates data. */
@@ -295,7 +534,8 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     Object.assign(context, {
       setControlDisabled: setControlDisabled,
       syncLoadingRegions: syncLoadingRegions,
-      setError: setError,
+      clearNotice: clearNotice,
+      setNotices: setNotices,
       setLoading: setLoading
     });
   };
@@ -351,7 +591,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       context.scroll.style.setProperty('--forminator-submission-views-sticky-action-offset', offset + 'px');
     }
     function applyColumnWidths() {
-      var _context$colgroup;
+      var _context$colgroup2;
       var visibleHeaders = context.headers.filter(context.isVisibleColumn);
       var dataColumns = visibleHeaders.filter(context.isDataColumn);
       var actionWidth = context.detailWidth();
@@ -376,7 +616,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         }
         return column;
       });
-      (_context$colgroup = context.colgroup).replaceChildren.apply(_context$colgroup, _toConsumableArray(columns));
+      (_context$colgroup2 = context.colgroup).replaceChildren.apply(_context$colgroup2, _toConsumableArray(columns));
       context.table.style.setProperty('--forminator-submission-views-data-column-count', dataColumns.length);
       context.table.style.setProperty('--forminator-submission-views-action-column-width', visibleHeaders.some(function (header) {
         return !context.isDataColumn(header);
@@ -430,12 +670,12 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         if (!context.boundHandles.has(handle)) {
           context.rememberHandleAttributes(handle);
           context.boundHandles.add(handle);
-          context.listen(handle, 'pointerdown', context.startResizing);
-          context.listen(handle, 'pointermove', context.moveResizeHandle);
-          context.listen(handle, 'pointerup', context.stopResizing);
-          context.listen(handle, 'pointercancel', context.stopResizing);
-          context.listen(handle, 'lostpointercapture', context.stopResizing);
-          context.listen(handle, 'keydown', context.resizeWithKeyboard);
+          context.listenTable(handle, 'pointerdown', context.startResizing);
+          context.listenTable(handle, 'pointermove', context.moveResizeHandle);
+          context.listenTable(handle, 'pointerup', context.stopResizing);
+          context.listenTable(handle, 'pointercancel', context.stopResizing);
+          context.listenTable(handle, 'lostpointercapture', context.stopResizing);
+          context.listenTable(handle, 'keydown', context.resizeWithKeyboard);
         }
         handle.setAttribute('aria-valuemin', String(context.minColumnWidth));
         handle.setAttribute('aria-valuemax', String(context.maxColumnWidth));
@@ -871,6 +1111,31 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
   }
   FUI._submissionViews = FUI._submissionViews || {};
   FUI._submissionViews.columns = function (context) {
+    function reconnectColumnOptions() {
+      var options = context.view.querySelector('[data-columns]');
+      var button = context.view.querySelector('[data-columns-toggle]');
+      if (options !== context.columnOptions || button !== context.columnsButton) {
+        context.setColumnOptionsOpen(false, false);
+        if (context.columnOptions) {
+          delete context.columnOptions.dataset.placement;
+          if (null === context.originalColumnStyle) {
+            context.columnOptions.removeAttribute('style');
+          } else {
+            context.columnOptions.setAttribute('style', context.originalColumnStyle);
+          }
+        }
+        context.columnOptions = options;
+        context.columnsButton = button;
+        context.originalColumnStyle = options ? options.getAttribute('style') : null;
+        context.setColumnOptionsOpen(false, false);
+      }
+      context.originalColumnDisabled.forEach(function (disabled, input) {
+        if (!options || !options.contains(input)) {
+          input.disabled = disabled;
+          context.originalColumnDisabled["delete"](input);
+        }
+      });
+    }
     function setColumnOptionsOpen(open, restoreFocus) {
       if (!context.columnOptions || !context.columnsButton) {
         return;
@@ -973,6 +1238,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     // Export data is explicit and independent of the table's displayed values.
 
     Object.assign(context, {
+      reconnectColumnOptions: reconnectColumnOptions,
       setColumnOptionsOpen: setColumnOptionsOpen,
       positionColumnOptions: positionColumnOptions,
       toggleColumnOptions: toggleColumnOptions,
@@ -1134,20 +1400,20 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         return false;
       }
       var ids = new Set();
-      var _iterator = _createForOfIteratorHelper(options.fields),
-        _step;
+      var _iterator3 = _createForOfIteratorHelper(options.fields),
+        _step3;
       try {
-        for (_iterator.s(); !(_step = _iterator.n()).done;) {
-          var field = _step.value;
+        for (_iterator3.s(); !(_step3 = _iterator3.n()).done;) {
+          var field = _step3.value;
           if (!field || 'string' !== typeof field.id || !field.id || ids.has(field.id)) {
             return false;
           }
           ids.add(field.id);
         }
       } catch (err) {
-        _iterator.e(err);
+        _iterator3.e(err);
       } finally {
-        _iterator.f();
+        _iterator3.f();
       }
       var fields = options.fields;
       if ('visible' === mode) {
@@ -1171,11 +1437,11 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         var lines = [fields.map(function (field) {
           return FUI.utils.quoteCsvValue(undefined === field.label ? field.id : field.label);
         }).join(',')];
-        var _iterator2 = _createForOfIteratorHelper(options.rows),
-          _step2;
+        var _iterator4 = _createForOfIteratorHelper(options.rows),
+          _step4;
         try {
           var _loop = function _loop() {
-              var row = _step2.value;
+              var row = _step4.value;
               if (!row || 'object' !== _typeof(row) || Array.isArray(row)) {
                 return {
                   v: false
@@ -1187,14 +1453,14 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               }).join(','));
             },
             _ret;
-          for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
+          for (_iterator4.s(); !(_step4 = _iterator4.n()).done;) {
             _ret = _loop();
             if (_ret) return _ret.v;
           }
         } catch (err) {
-          _iterator2.e(err);
+          _iterator4.e(err);
         } finally {
-          _iterator2.f();
+          _iterator4.f();
         }
         return lines.join('\r\n') + '\r\n';
       } catch (error) {
@@ -1337,15 +1603,11 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 
     // Per-instance state and original markup needed by destroy().
     context.listeners = [];
+    context.tableListeners = [];
     context.boundHandles = new WeakSet();
     context.handleAttributes = new Map();
     context.originalColumnDisabled = new Map();
     context.widths = new Map();
-    context.originalColgroup = context.table.querySelector('colgroup');
-    context.colgroup = context.originalColgroup || document.createElement('colgroup');
-    context.originalColumns = Array.from(context.colgroup.childNodes);
-    context.originalTableStyle = context.table.getAttribute('style');
-    context.originalScrollStyle = context.scroll.getAttribute('style');
     context.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     context.headers = [];
     context.minColumnWidth = 200;
@@ -1377,9 +1639,10 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 
     // Instance lifecycle.
     function refresh() {
-      if (context.destroyed || !context.table.tHead || !context.table.tHead.rows.length) {
+      if (context.destroyed || !context.reconnectTable()) {
         return;
       }
+      context.reconnectColumnOptions();
       if (context.loading) {
         context.syncLoadingRegions();
       }
@@ -1398,8 +1661,29 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
           context.setColumnVisible(index, context.isVisibleColumn(header));
         }
       });
+      syncEmptyState();
       context.bindResizeHandles();
       context.applyColumnWidths();
+    }
+
+    // Keep the header and footer available when the consumer renders zero rows.
+    function syncEmptyState() {
+      var empty = context.view.querySelector('[data-empty]');
+      if (!empty) {
+        return;
+      }
+      var hasRows = Array.from(context.table.tBodies).some(function (body) {
+        return Array.from(body.rows).some(function (row) {
+          return !row.hidden;
+        });
+      });
+      var message = empty.querySelector('[data-empty-message]');
+      var search = context.view.querySelector(context.selector + 'search-input');
+      if (message) {
+        var searching = search && search.value.trim();
+        message.textContent = searching ? message.dataset.noResults || 'No results found.' : message.dataset.noSubmissions || 'No submission available.';
+      }
+      empty.hidden = hasRows;
     }
     function destroy() {
       if (context.destroyed) {
@@ -1426,27 +1710,13 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         }
       }
       clearTimeout(context.closeTimer);
-      if (context.observer) {
-        context.observer.disconnect();
-      }
+      context.releaseTable();
       context.directionObserver.disconnect();
       context.listeners.forEach(function (remove) {
         return remove();
       });
       context.originalColumnDisabled.forEach(function (disabled, input) {
         input.disabled = disabled;
-      });
-      context.handleAttributes.forEach(function (attributes, handle) {
-        attributes.forEach(function (_ref) {
-          var _ref2 = _slicedToArray(_ref, 2),
-            name = _ref2[0],
-            value = _ref2[1];
-          if (null === value) {
-            handle.removeAttribute(name);
-          } else {
-            handle.setAttribute(name, value);
-          }
-        });
       });
       if (context.panel && context.panel.open) {
         context.panel.close();
@@ -1457,29 +1727,10 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       if (context.panel) {
         delete context.panel.dataset.state;
       }
-      if (context.originalColgroup) {
-        var _context$colgroup2;
-        (_context$colgroup2 = context.colgroup).replaceChildren.apply(_context$colgroup2, _toConsumableArray(context.originalColumns));
-      } else {
-        context.colgroup.remove();
-      }
-      if (null === context.originalTableStyle) {
-        context.table.removeAttribute('style');
-      } else {
-        context.table.setAttribute('style', context.originalTableStyle);
-      }
-      context.scroll.removeAttribute('data-scrollable');
-      context.scroll.removeAttribute('data-content-behind');
-      if (null === context.originalScrollStyle) {
-        context.scroll.removeAttribute('style');
-      } else {
-        context.scroll.setAttribute('style', context.originalScrollStyle);
-      }
-      context.view.removeAttribute('data-column-resizing');
       instances["delete"](context.view);
     }
     function updateLayout() {
-      if (!context.destroyed) {
+      if (!context.destroyed && !context.tableDetached) {
         context.applyColumnWidths();
       }
     }
@@ -1489,15 +1740,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       }
     }
     function observeLayout() {
-      context.listen(context.scroll, 'scroll', context.updateScrollState, {
-        passive: true
-      });
-      if ('function' === typeof window.ResizeObserver) {
-        context.observer = new window.ResizeObserver(context.updateLayout);
-        context.observer.observe(context.scroll);
-      } else {
-        context.listen(window, 'resize', context.updateLayout);
-      }
+      context.observeTable();
       context.directionObserver = new window.MutationObserver(context.refreshDirection);
 
       // Direction can come from this root, a wrapper or the page itself.
@@ -1517,9 +1760,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
           }
         }, true);
       });
-      if (!context.originalColgroup) {
-        context.table.insertBefore(context.colgroup, context.table.tHead);
-      }
+      context.captureTable();
       context.bindPanelEvents();
       context.bindDeleteDialogEvents();
       context.bindControlEvents();
@@ -1536,7 +1777,8 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       destroy: context.destroy,
       setLoading: context.setLoading,
       setPagination: context.setPagination,
-      setError: context.setError,
+      clearNotice: context.clearNotice,
+      setNotices: context.setNotices,
       open: context.openPanel,
       close: context.closePanel,
       setSubmission: context.setSubmission,

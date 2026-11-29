@@ -672,7 +672,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     $('.forminator-custom-form').each(function () {
       var $element = $(this),
         $formid = $element.data('form-id'),
-        $select = $element.find('.forminator-select2');
+        $select = $element.find('select.forminator-select2');
       var $themes = ['bold', 'flat', 'default', 'basic', 'material', 'none'];
       $.each($themes, function (index, $theme) {
         var $dir,
@@ -723,10 +723,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
               dropdownParent: $parent
             }, $hasCheckbox && {
               closeOnSelect: false,
-              templateResult: FUI.select.formatCheckbox,
-              escapeMarkup: function escapeMarkup(markup) {
-                return markup;
-              }
+              templateResult: FUI.select.formatCheckbox
             })).on('select2:opening', function () {
               if ($select.data('search-placeholder')) {
                 $select.data('select2').$dropdown.find(':input.select2-search__field').prop('placeholder', $select.data('search-placeholder'));
