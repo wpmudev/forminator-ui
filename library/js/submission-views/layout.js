@@ -24,7 +24,21 @@
 		}
 
 		function detailWidth() {
-			return context.readWidth( 'detail-column-width', 180 );
+			let width = context.readWidth( 'detail-column-width', 180 );
+
+			// Keep translated action labels on one line without clipping the column.
+			context.table.querySelectorAll( 'tbody tr:not([hidden]) ' + context.selector + 'row-actions' ).forEach( function( actions ) {
+				const cell = actions.closest( 'td' );
+				const cellStyles = getComputedStyle( cell );
+				const gap = parseFloat( getComputedStyle( actions ).columnGap ) || 0;
+				const buttons = Array.from( actions.children ).filter( button => button.getClientRects().length );
+				const labelsWidth = buttons.reduce( ( total, button ) => total + button.getBoundingClientRect().width, 0 );
+				const padding = ( parseFloat( cellStyles.paddingInlineStart ) || 0 ) + ( parseFloat( cellStyles.paddingInlineEnd ) || 0 );
+				const borders = ( parseFloat( cellStyles.borderInlineStartWidth ) || 0 ) + ( parseFloat( cellStyles.borderInlineEndWidth ) || 0 );
+				width = Math.max( width, Math.ceil( labelsWidth + gap * Math.max( 0, buttons.length - 1 ) + padding + borders ) );
+			});
+
+			return width;
 		}
 
 		function updateScrollState() {

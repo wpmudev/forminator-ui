@@ -149,10 +149,17 @@
 			}
 
 			#{$block}__row-actions {
-				display: inline-flex;
+				display: flex;
+				min-width: 0;
 				align-items: center;
 				justify-content: center;
 				gap: var(--forminator-submission-views-row-actions-gap);
+
+				button {
+					flex-shrink: 0;
+					white-space: nowrap;
+				}
+
 			}
 
 			button#{$block}__delete {
