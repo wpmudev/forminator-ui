@@ -47,7 +47,6 @@
 
 			// RTL scrollLeft is negative; the distance from the inline start is absolute.
 			const contentBehind = Math.max( 0, remaining - Math.abs( context.scroll.scrollLeft ) );
-			context.scroll.toggleAttribute( 'data-content-behind', 1 < contentBehind );
 			context.updateStickyActionWidth( contentBehind );
 		}
 
@@ -68,6 +67,9 @@
 				offset = Math.min( contentBehind, Math.max( 0, cellBounds.width - stickyWidth ) );
 			}
 			context.scroll.style.setProperty( '--forminator-submission-views-sticky-action-offset', offset + 'px' );
+
+			// The column stops overlapping content before the remaining actions finish scrolling in.
+			context.scroll.toggleAttribute( 'data-content-behind', 1 < contentBehind - offset );
 		}
 
 		function applyColumnWidths() {
