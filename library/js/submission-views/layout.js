@@ -24,7 +24,21 @@
 		}
 
 		function detailWidth() {
-			return context.readWidth( 'detail-column-width', 180 );
+			let width = context.readWidth( 'detail-column-width', 180 );
+
+			// Keep translated action labels on one line without clipping the column.
+			context.table.querySelectorAll( 'tbody tr:not([hidden]) ' + context.selector + 'row-actions' ).forEach( function( actions ) {
+				const cell = actions.closest( 'td' );
+				const cellStyles = getComputedStyle( cell );
+				const gap = parseFloat( getComputedStyle( actions ).columnGap ) || 0;
+				const buttons = Array.from( actions.children ).filter( button => button.getClientRects().length );
+				const labelsWidth = buttons.reduce( ( total, button ) => total + button.getBoundingClientRect().width, 0 );
+				const padding = ( parseFloat( cellStyles.paddingInlineStart ) || 0 ) + ( parseFloat( cellStyles.paddingInlineEnd ) || 0 );
+				const borders = ( parseFloat( cellStyles.borderInlineStartWidth ) || 0 ) + ( parseFloat( cellStyles.borderInlineEndWidth ) || 0 );
+				width = Math.max( width, Math.ceil( labelsWidth + gap * Math.max( 0, buttons.length - 1 ) + padding + borders ) );
+			});
+
+			return width;
 		}
 
 		function updateScrollState() {
@@ -33,7 +47,6 @@
 
 			// RTL scrollLeft is negative; the distance from the inline start is absolute.
 			const contentBehind = Math.max( 0, remaining - Math.abs( context.scroll.scrollLeft ) );
-			context.scroll.toggleAttribute( 'data-content-behind', 1 < contentBehind );
 			context.updateStickyActionWidth( contentBehind );
 		}
 
@@ -54,6 +67,9 @@
 				offset = Math.min( contentBehind, Math.max( 0, cellBounds.width - stickyWidth ) );
 			}
 			context.scroll.style.setProperty( '--forminator-submission-views-sticky-action-offset', offset + 'px' );
+
+			// The column stops overlapping content before the remaining actions finish scrolling in.
+			context.scroll.toggleAttribute( 'data-content-behind', 1 < contentBehind - offset );
 		}
 
 		function applyColumnWidths() {
