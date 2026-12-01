@@ -1,5 +1,11 @@
 # Change Log
 
+## 1.14.1
+
+### Patch Changes
+
+- [#212](https://github.com/wpmudev/forminator-ui/pull/212) [`604cc2b`](https://github.com/wpmudev/forminator-ui/commit/604cc2b508c5d29cdf1d66edac3adae619b7323c) Thanks [@creador-dev](https://github.com/creador-dev)! - Keep Submission Views row actions on one line and size the action column to fit longer translated labels without overflowing. Increase sidebar field label weight for clearer emphasis.
+
 ## 1.14.0
 
 ### Minor Changes
