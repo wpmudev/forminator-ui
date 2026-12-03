@@ -135,6 +135,7 @@
 
 			dt,
 			dd {
+				word-wrap: break-word;
 				font-size: var(--forminator-submission-views-panel-font-size);
 				line-height: var(--forminator-submission-views-line-height);
 				padding: var(--forminator-submission-views-field-padding);
