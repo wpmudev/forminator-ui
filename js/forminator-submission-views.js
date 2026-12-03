@@ -561,7 +561,24 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       return header.hasAttribute('data-resizable');
     }
     function detailWidth() {
-      return context.readWidth('detail-column-width', 180);
+      var width = context.readWidth('detail-column-width', 180);
+
+      // Keep translated action labels on one line without clipping the column.
+      context.table.querySelectorAll('tbody tr:not([hidden]) ' + context.selector + 'row-actions').forEach(function (actions) {
+        var cell = actions.closest('td');
+        var cellStyles = getComputedStyle(cell);
+        var gap = parseFloat(getComputedStyle(actions).columnGap) || 0;
+        var buttons = Array.from(actions.children).filter(function (button) {
+          return button.getClientRects().length;
+        });
+        var labelsWidth = buttons.reduce(function (total, button) {
+          return total + button.getBoundingClientRect().width;
+        }, 0);
+        var padding = (parseFloat(cellStyles.paddingInlineStart) || 0) + (parseFloat(cellStyles.paddingInlineEnd) || 0);
+        var borders = (parseFloat(cellStyles.borderInlineStartWidth) || 0) + (parseFloat(cellStyles.borderInlineEndWidth) || 0);
+        width = Math.max(width, Math.ceil(labelsWidth + gap * Math.max(0, buttons.length - 1) + padding + borders));
+      });
+      return width;
     }
     function updateScrollState() {
       var remaining = context.scroll.scrollWidth - context.scroll.clientWidth;
@@ -569,7 +586,6 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 
       // RTL scrollLeft is negative; the distance from the inline start is absolute.
       var contentBehind = Math.max(0, remaining - Math.abs(context.scroll.scrollLeft));
-      context.scroll.toggleAttribute('data-content-behind', 1 < contentBehind);
       context.updateStickyActionWidth(contentBehind);
     }
     function updateStickyActionWidth(contentBehind) {
@@ -589,6 +605,9 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         offset = Math.min(contentBehind, Math.max(0, cellBounds.width - stickyWidth));
       }
       context.scroll.style.setProperty('--forminator-submission-views-sticky-action-offset', offset + 'px');
+
+      // The column stops overlapping content before the remaining actions finish scrolling in.
+      context.scroll.toggleAttribute('data-content-behind', 1 < contentBehind - offset);
     }
     function applyColumnWidths() {
       var _context$colgroup2;
