@@ -37,6 +37,22 @@
 			if ( ! context.columnOptions || ! context.columnsButton ) {
 				return;
 			}
+			const options = context.columnOptions;
+			if ( 'function' === typeof options.showPopover ) {
+				if ( open && options.hidden ) {
+					context.originalColumnsPopover = options.getAttribute( 'popover' );
+					options.setAttribute( 'popover', 'manual' );
+					options.hidden = false;
+					options.showPopover();
+				} else if ( ! open && ! options.hidden ) {
+					options.hidePopover();
+					if ( null === context.originalColumnsPopover ) {
+						options.removeAttribute( 'popover' );
+					} else {
+						options.setAttribute( 'popover', context.originalColumnsPopover );
+					}
+				}
+			}
 			context.columnOptions.hidden = ! open;
 			context.columnsButton.setAttribute( 'aria-expanded', String( open ) );
 			if ( open ) {
@@ -53,6 +69,9 @@
 		}
 
 		function positionColumnOptions() {
+			if ( ! context.columnOptions || ! context.columnsButton || context.columnOptions.hidden ) {
+				return;
+			}
 			const anchor = context.columnsButton.getBoundingClientRect();
 			const gap = Math.max( 0, context.readWidth( 'columns-offset', 8 ) );
 			const gutter = Math.max( 0, context.readWidth( 'columns-viewport-gutter', 16 ) );
@@ -61,8 +80,20 @@
 			const placeAbove = 200 > below && above > below;
 			context.columnOptions.dataset.placement = placeAbove ? 'top' : 'bottom';
 			context.columnOptions.style.maxHeight = Math.max( 0, Math.min( context.readWidth( 'columns-max-height', 360 ), placeAbove ? above : below ) ) + 'px';
+
+			// Include padding and borders when fitting the menu between viewport edges.
+			context.columnOptions.style.boxSizing = 'border-box';
+			context.columnOptions.style.minWidth = '0';
+			context.columnOptions.style.maxWidth = Math.max( 0, document.documentElement.clientWidth - 2 * gutter ) + 'px';
 			context.columnOptions.style.transform = '';
 			const bounds = context.columnOptions.getBoundingClientRect();
+			if ( 'function' === typeof context.columnOptions.showPopover && context.columnOptions.matches( ':popover-open' ) ) {
+				const rtl = 'rtl' === window.getComputedStyle( context.columnsButton ).direction;
+				const left = rtl ? anchor.left : anchor.right - bounds.width;
+				context.columnOptions.style.left = Math.max( gutter, Math.min( left, document.documentElement.clientWidth - gutter - bounds.width ) ) + 'px';
+				context.columnOptions.style.top = ( placeAbove ? anchor.top - gap - bounds.height : anchor.bottom + gap ) + 'px';
+				return;
+			}
 			const offset = Math.max( gutter - bounds.left, Math.min( 0, document.documentElement.clientWidth - gutter - bounds.right ) );
 			context.columnOptions.style.transform = 'translateX(' + offset + 'px)';
 		}
