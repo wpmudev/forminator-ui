@@ -36,6 +36,8 @@
 		function bindControlEvents() {
 			context.delegate( 'click', '[data-detail]', context.requestDetail );
 			context.delegate( 'click', '[data-delete]', context.requestDelete );
+			context.listen( window, 'resize', context.positionColumnOptions );
+			context.listen( document, 'scroll', context.positionColumnOptions, { capture: true, passive: true });
 			context.listen( document, 'pointerdown', context.dismissColumnOptions );
 			context.listen( document, 'focusin', context.dismissColumnOptions );
 			context.listen( context.view, 'keydown', context.handleColumnOptionsKeydown );

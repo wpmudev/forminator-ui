@@ -45,6 +45,12 @@
 				bottom: calc(100% + var(--forminator-submission-views-columns-offset));
 			}
 
+			&:popover-open {
+				position: fixed;
+				inset: auto;
+				margin: 0;
+			}
+
 			label {
 				display: flex;
 				align-items: flex-start;
