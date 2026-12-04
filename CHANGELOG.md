@@ -1,5 +1,11 @@
 # Change Log
 
+## 1.14.2
+
+### Patch Changes
+
+- [#214](https://github.com/wpmudev/forminator-ui/pull/214) [`5f30dcd`](https://github.com/wpmudev/forminator-ui/commit/5f30dcd6bb1119e753432e82b9b75974c887a962) Thanks [@creador-dev](https://github.com/creador-dev)! - Fix the Submission Views Manage Columns dropdown being clipped by wrapper overflow by using the browser popover layer when available. Keep it within the viewport on resize and scroll, and reset paragraph bottom spacing within Submission Views.
+
 ## 1.14.1
 
 ### Patch Changes
