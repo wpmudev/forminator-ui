@@ -116,6 +116,7 @@
 			}
 
 			th {
+				white-space: normal;
 				color: var(--forminator-submission-views-header-color, inherit);
 				background: var(--forminator-submission-views-header-background);
 				font-size: var(--forminator-submission-views-header-font-size);
