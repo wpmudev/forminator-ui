@@ -1159,6 +1159,22 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       if (!context.columnOptions || !context.columnsButton) {
         return;
       }
+      var options = context.columnOptions;
+      if ('function' === typeof options.showPopover) {
+        if (open && options.hidden) {
+          context.originalColumnsPopover = options.getAttribute('popover');
+          options.setAttribute('popover', 'manual');
+          options.hidden = false;
+          options.showPopover();
+        } else if (!open && !options.hidden) {
+          options.hidePopover();
+          if (null === context.originalColumnsPopover) {
+            options.removeAttribute('popover');
+          } else {
+            options.setAttribute('popover', context.originalColumnsPopover);
+          }
+        }
+      }
       context.columnOptions.hidden = !open;
       context.columnsButton.setAttribute('aria-expanded', String(open));
       if (open) {
@@ -1174,6 +1190,9 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       }
     }
     function positionColumnOptions() {
+      if (!context.columnOptions || !context.columnsButton || context.columnOptions.hidden) {
+        return;
+      }
       var anchor = context.columnsButton.getBoundingClientRect();
       var gap = Math.max(0, context.readWidth('columns-offset', 8));
       var gutter = Math.max(0, context.readWidth('columns-viewport-gutter', 16));
@@ -1182,8 +1201,20 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       var placeAbove = 200 > below && above > below;
       context.columnOptions.dataset.placement = placeAbove ? 'top' : 'bottom';
       context.columnOptions.style.maxHeight = Math.max(0, Math.min(context.readWidth('columns-max-height', 360), placeAbove ? above : below)) + 'px';
+
+      // Include padding and borders when fitting the menu between viewport edges.
+      context.columnOptions.style.boxSizing = 'border-box';
+      context.columnOptions.style.minWidth = '0';
+      context.columnOptions.style.maxWidth = Math.max(0, document.documentElement.clientWidth - 2 * gutter) + 'px';
       context.columnOptions.style.transform = '';
       var bounds = context.columnOptions.getBoundingClientRect();
+      if ('function' === typeof context.columnOptions.showPopover && context.columnOptions.matches(':popover-open')) {
+        var rtl = 'rtl' === window.getComputedStyle(context.columnsButton).direction;
+        var left = rtl ? anchor.left : anchor.right - bounds.width;
+        context.columnOptions.style.left = Math.max(gutter, Math.min(left, document.documentElement.clientWidth - gutter - bounds.width)) + 'px';
+        context.columnOptions.style.top = (placeAbove ? anchor.top - gap - bounds.height : anchor.bottom + gap) + 'px';
+        return;
+      }
       var offset = Math.max(gutter - bounds.left, Math.min(0, document.documentElement.clientWidth - gutter - bounds.right));
       context.columnOptions.style.transform = 'translateX(' + offset + 'px)';
     }
@@ -1563,6 +1594,11 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     function bindControlEvents() {
       context.delegate('click', '[data-detail]', context.requestDetail);
       context.delegate('click', '[data-delete]', context.requestDelete);
+      context.listen(window, 'resize', context.positionColumnOptions);
+      context.listen(document, 'scroll', context.positionColumnOptions, {
+        capture: true,
+        passive: true
+      });
       context.listen(document, 'pointerdown', context.dismissColumnOptions);
       context.listen(document, 'focusin', context.dismissColumnOptions);
       context.listen(context.view, 'keydown', context.handleColumnOptionsKeydown);
