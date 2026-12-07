@@ -1,5 +1,11 @@
 # Change Log
 
+## 1.14.3
+
+### Patch Changes
+
+- [#216](https://github.com/wpmudev/forminator-ui/pull/216) [`c4560d0`](https://github.com/wpmudev/forminator-ui/commit/c4560d0ee892debb020b72db7d61425a10e719a3) Thanks [@creador-dev](https://github.com/creador-dev)! - Allow long submission view table headers to wrap.
+
 ## 1.14.2
 
 ### Patch Changes
