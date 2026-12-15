@@ -87,6 +87,7 @@
 		}
 
 		&__column-title {
+			line-height: var(--forminator-submission-views-line-height);
 			margin: 0;
 			padding: var(--forminator-submission-views-columns-item-padding);
 			font-size: inherit;

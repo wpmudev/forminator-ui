@@ -2,6 +2,7 @@
 	#{$block} {
 
 		&__close-wrap {
+			display: flex;
 			position: relative;
 			flex-shrink: 0;
 		}

@@ -241,7 +241,11 @@
 	}
 
 	&[data-view-layout="bordered"] {
-		#{$block}__table tr > :is(th, td):not([hidden]):has(~ :is(th, td):not([hidden])) {
+		#{$block}__table #{$block}__header-cell {
+			border-inline: 0;
+		}
+
+		#{$block}__table tr > td:not([hidden]):has(~ td:not([hidden])) {
 			border-inline-end: var(--forminator-submission-views-cell-border);
 			border-inline-end-color: var(--forminator-submission-views-cell-border-color, inherit);
 		}
