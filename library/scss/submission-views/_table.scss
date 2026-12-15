@@ -61,10 +61,15 @@
 				// Only body action cells need a surface and shadow over scrolling content.
 				tbody #{$block}__detail-cell {
 					background-color: var(--forminator-submission-views-surface);
-					background-image: linear-gradient(
-						var(--forminator-submission-views-sticky-background, var(--forminator-submission-views-cell-background)),
-						var(--forminator-submission-views-sticky-background, var(--forminator-submission-views-cell-background))
-					);
+					background-image:
+						linear-gradient(
+							var(--forminator-submission-views-row-overlay),
+							var(--forminator-submission-views-row-overlay)
+						),
+						linear-gradient(
+							var(--forminator-submission-views-sticky-background, var(--forminator-submission-views-cell-background)),
+							var(--forminator-submission-views-sticky-background, var(--forminator-submission-views-cell-background))
+						);
 					box-shadow: var(--forminator-submission-views-sticky-shadow);
 				}
 			}
@@ -123,6 +128,13 @@
 				text-align: start;
 				vertical-align: top;
 				overflow-wrap: anywhere;
+			}
+
+			tbody td {
+				background-image: linear-gradient(
+					var(--forminator-submission-views-row-overlay),
+					var(--forminator-submission-views-row-overlay)
+				);
 			}
 
 			th {
@@ -237,7 +249,7 @@
 
 	&[data-view-layout="stripe"] {
 		#{$block}__table tbody tr:nth-child(odd) {
-			--forminator-submission-views-cell-background: var(--forminator-submission-views-row-alternate-background);
+			--forminator-submission-views-row-overlay: var(--forminator-submission-views-row-alternate-background);
 		}
 	}
 
