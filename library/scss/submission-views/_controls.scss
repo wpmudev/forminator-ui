@@ -77,12 +77,6 @@
 		}
 	}
 
-	#{$block}__download > button,
-	#{$block}__columns > button,
-	#{$block}__pagination > button {
-
-	}
-
 	button {
 		cursor: pointer;
 		text-transform: unset;
