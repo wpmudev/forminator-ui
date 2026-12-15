@@ -102,7 +102,7 @@
 			context.table.style.setProperty( '--forminator-submission-views-action-column-width', visibleHeaders.some( header => ! context.isDataColumn( header ) ) ? actionWidth + 'px' : '0px' );
 			context.table.style.tableLayout = 'fixed';
 			context.table.style.width = Math.max( context.scroll.clientWidth, totalWidth ) + 'px';
-			context.view.toggleAttribute( 'data-narrow-toolbar', 600 >= context.view.clientWidth );
+			context.view.toggleAttribute( 'data-narrow-toolbar', 480 >= context.view.clientWidth );
 			context.updateScrollState();
 		}
 

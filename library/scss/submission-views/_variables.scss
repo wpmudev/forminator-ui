@@ -140,8 +140,8 @@
 	--forminator-submission-views-tooltip-radius: 8px;
 	--forminator-submission-views-tooltip-shadow: 0 4px 12px rgb(0 0 0 / 30%);
 	--forminator-submission-views-tooltip-transition-duration: 150ms;
-	// Override these surfaces for themes without a WordPress background preset.
-	--forminator-submission-views-surface: var(--wp--preset--color--base, Canvas);
+	// Default opaque surface for panels and sticky cells.
+	--forminator-submission-views-surface: #fff;
 	--forminator-submission-views-sticky-shadow: 0 5px 20px 0 rgba(0, 0, 0, 0.1),
 		0 5px 20px 0 rgba(0, 0, 0, 0.1);
 	--forminator-submission-views-panel-shadow: 0 5px 20px 0 rgba(0, 0, 0, 0.1);
@@ -185,7 +185,7 @@
 		calc(var(--forminator-submission-views-footer-font-size, 18px) + 2px)
 	);
 	--forminator-submission-views-background: transparent;
-	--forminator-submission-views-panel-background: var(--forminator-submission-views-surface);
+	--forminator-submission-views-panel-background: #fff;
 	--forminator-submission-views-panel-header-border: 1px solid var(--forminator-submission-views-sidebar-border-color);
 	// Additional layout customization.
 	--forminator-submission-views-search-width: 240px;

@@ -60,9 +60,10 @@
 
 				// Only body action cells need a surface and shadow over scrolling content.
 				tbody #{$block}__detail-cell {
-					background: var(
-						--forminator-submission-views-sticky-background,
-						var(--forminator-submission-views-surface)
+					background-color: var(--forminator-submission-views-surface);
+					background-image: linear-gradient(
+						var(--forminator-submission-views-sticky-background, var(--forminator-submission-views-cell-background)),
+						var(--forminator-submission-views-sticky-background, var(--forminator-submission-views-cell-background))
 					);
 					box-shadow: var(--forminator-submission-views-sticky-shadow);
 				}
