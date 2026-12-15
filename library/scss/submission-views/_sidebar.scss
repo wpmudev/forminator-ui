@@ -19,7 +19,9 @@
 			max-height: none;
 			z-index: var(--forminator-submission-views-panel-z-index);
 			background: var(--forminator-submission-views-panel-background);
-			color: var(--forminator-submission-views-panel-color, inherit);
+			color: var(--forminator-submission-views-panel-color, var(--forminator-submission-views-color, inherit));
+			font-size: var(--forminator-submission-views-panel-font-size, var(--forminator-submission-views-font-size, inherit));
+			font-weight: var(--forminator-submission-views-font-weight, inherit);
 			text-align: start;
 			box-shadow: var(--forminator-submission-views-panel-shadow);
 			overflow: hidden;
@@ -78,8 +80,8 @@
 		}
 
 		&__panel-title {
-			font-size: var(--forminator-submission-views-panel-title-font-size);
 			font-weight: var(--forminator-submission-views-panel-title-font-weight);
+			font-size: var(--forminator-submission-views-panel-title-font-size);
 			line-height: var(--forminator-submission-views-panel-title-line-height);
 			margin: 0;
 		}
@@ -126,7 +128,7 @@
 
 		&__field {
 			padding: var(--forminator-submission-views-panel-padding);
-			color: var(--forminator-submission-views-field-color, inherit);
+			color: var(--forminator-submission-views-field-color, var(--forminator-submission-views-color, inherit));
 			background: var(--forminator-submission-views-field-background);
 
 			&:nth-child(even) {

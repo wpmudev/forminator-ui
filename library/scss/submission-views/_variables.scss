@@ -22,7 +22,7 @@
 	--forminator-submission-views-alert-neutral-color: #135e96;
 	// Typography.
 	--forminator-submission-views-font-size: 16px;
-	--forminator-submission-views-line-height: 24px;
+	--forminator-submission-views-line-height: normal;
 	--forminator-submission-views-font-weight: 400;
 	--forminator-submission-views-header-font-size: 15px;
 	--forminator-submission-views-header-font-weight: 500;
@@ -42,6 +42,7 @@
 	--forminator-submission-views-control-gap: 8px;
 	--forminator-submission-views-cell-padding: 16px;
 	--forminator-submission-views-row-background: transparent;
+	--forminator-submission-views-row-alternate-background: rgba(0, 0, 0, 0.04);
 	--forminator-submission-views-cell-border: 1px solid;
 	--forminator-submission-views-frame-border: 1px solid;
 	--forminator-submission-views-control-padding: 8px 12px;
@@ -51,7 +52,7 @@
 	--forminator-submission-views-table-max-height: 100%;
 	--forminator-submission-views-table-min-width: 0px;
 	--forminator-submission-views-column-min-width: 200px;
-	--forminator-submission-views-detail-column-width: 180px;
+	--forminator-submission-views-detail-column-width: 96px;
 	--forminator-submission-views-resize-handle-display: block;
 	--forminator-submission-views-resize-divider-width: 1px;
 	--forminator-submission-views-resize-handle-color: color-mix(in srgb, currentColor 20%, transparent);
@@ -159,6 +160,7 @@
 	--forminator-submission-views-data-column-count: 0;
 	--forminator-submission-views-cell-background: transparent;
 	--forminator-submission-views-header-background: transparent;
+	--forminator-submission-views-actions-header-background: transparent;
 	--forminator-submission-views-detail-background: transparent;
 	--forminator-submission-views-backdrop: transparent;
 	--forminator-submission-views-field-padding: 0;

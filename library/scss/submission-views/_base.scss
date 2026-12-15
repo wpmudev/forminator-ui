@@ -1,7 +1,7 @@
 @mixin submission-views-base($block) {
 	color: var(--forminator-submission-views-color, inherit);
 	background: var(--forminator-submission-views-background);
-	font-weight: var(--forminator-submission-views-font-weight);
+	font-weight: var(--forminator-submission-views-font-weight, inherit);
 	line-height: var(--forminator-submission-views-line-height);
 
 	&:dir(rtl) {
@@ -9,7 +9,7 @@
 		--forminator-submission-views-panel-shadow: var(--forminator-submission-views-rtl-panel-shadow);
 	}
 
-	font-size: var(--forminator-submission-views-font-size);
+	font-size: var(--forminator-submission-views-font-size, inherit);
 	min-width: 0;
 	width: 100%;
 	display: flex;
@@ -32,6 +32,13 @@
 
 	*:focus-visible {
 		outline: auto;
+	}
+
+	[class^="forminator-icon-"]::before,
+	[class^="forminator-icon-"]::after,
+	[class*=" forminator-icon-"]::before,
+	[class*=" forminator-icon-"]::after {
+		color: inherit;
 	}
 
 	:not([class*="forminator-icon-"])::before,

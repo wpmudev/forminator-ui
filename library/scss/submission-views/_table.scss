@@ -1,9 +1,14 @@
 @mixin submission-views-table($block) {
+	--forminator-submission-views-cell-border: var(--forminator-submission-views-table-border-width, 1px) var(--forminator-submission-views-table-border-style, solid);
+	--forminator-submission-views-cell-border-color: var(--forminator-submission-views-table-border-color, inherit);
+	--forminator-submission-views-frame-border: var(--forminator-submission-views-table-border-width, 1px) var(--forminator-submission-views-table-border-style, solid) var(--forminator-submission-views-table-border-color, currentColor);
+
 	#{$block} {
 		// The optional frame stays outside the horizontal scrollport.
 		&__frame {
 			min-width: 0;
 			border: var(--forminator-submission-views-frame-border);
+			border-radius: var(--forminator-submission-views-frame-radius, 0);
 		}
 
 		&__empty {
@@ -14,7 +19,9 @@
 			min-height: 100px;
 			margin: 0;
 			padding: 16px;
-			font-size: var(--forminator-submission-views-font-size);
+			color: var(--forminator-submission-views-color, inherit);
+			font-size: var(--forminator-submission-views-font-size, inherit);
+			font-weight: var(--forminator-submission-views-font-weight, inherit);
 			line-height: var(--forminator-submission-views-line-height);
 			text-align: center;
 
@@ -29,6 +36,7 @@
 		}
 
 		&__scroll {
+			border-radius: inherit;
 			@include thin-scrollbar(
 				var(--forminator-submission-views-scrollbar-thumb),
 				var(--forminator-submission-views-scrollbar-thumb-hover),
@@ -62,7 +70,7 @@
 		}
 
 		&__table {
-			font-size: var(--forminator-submission-views-font-size);
+			font-size: var(--forminator-submission-views-cell-font-size, var(--forminator-submission-views-font-size, inherit));
 			line-height: var(--forminator-submission-views-line-height);
 			width: 100%;
 			table-layout: fixed;
@@ -101,14 +109,15 @@
 			// Structural defaults use the inherited text color; no palette is assigned.
 			th,
 			td {
+				font-weight: var(--forminator-submission-views-cell-font-weight, var(--forminator-submission-views-font-weight, inherit));
 				min-width: var(--forminator-submission-views-column-min-width);
-				font-size: var(--forminator-submission-views-font-size);
+				font-size: var(--forminator-submission-views-cell-font-size, var(--forminator-submission-views-font-size, inherit));
 				line-height: var(--forminator-submission-views-line-height);
 				padding: var(--forminator-submission-views-cell-padding);
 				border: 0;
 				border-block-end: var(--forminator-submission-views-cell-border);
 				border-color: var(--forminator-submission-views-cell-border-color, inherit);
-				color: var(--forminator-submission-views-cell-color, inherit);
+				color: var(--forminator-submission-views-cell-color, var(--forminator-submission-views-color, inherit));
 				background: var(--forminator-submission-views-cell-background);
 				text-align: start;
 				vertical-align: top;
@@ -117,12 +126,14 @@
 
 			th {
 				white-space: normal;
-				color: var(--forminator-submission-views-header-color, inherit);
+				color: var(--forminator-submission-views-header-color, var(--forminator-submission-views-cell-color, var(--forminator-submission-views-color, inherit)));
 				background: var(--forminator-submission-views-header-background);
-				font-size: var(--forminator-submission-views-header-font-size);
+				font-size: var(--forminator-submission-views-cell-font-size, var(--forminator-submission-views-header-font-size, var(--forminator-submission-views-font-size, inherit)));
+				font-weight: var(--forminator-submission-views-header-font-weight);
 			}
 
 			thead #{$block}__detail-cell {
+				background: var(--forminator-submission-views-actions-header-background);
 				pointer-events: none;
 			}
 
@@ -139,12 +150,13 @@
 				white-space: nowrap;
 
 				button {
-					font-size: var(--forminator-submission-views-detail-font-size);
+					font-size: var(--forminator-submission-views-cell-font-size, var(--forminator-submission-views-detail-font-size, var(--forminator-submission-views-font-size, inherit)));
+					font-weight: var(--forminator-submission-views-cell-font-weight, var(--forminator-submission-views-font-weight, inherit));
 					line-height: var(--forminator-submission-views-line-height);
 					border: 0;
 					padding: 0;
 					text-decoration: underline;
-					color: var(--forminator-submission-views-detail-color, inherit);
+					color: var(--forminator-submission-views-cell-color, var(--forminator-submission-views-detail-color, inherit));
 					background: var(--forminator-submission-views-detail-background);
 				}
 			}
@@ -208,6 +220,23 @@
 		#{$block}__resize-handle:hover::after {
 			width: var(--forminator-submission-views-resize-divider-hover-width);
 			background: var(--forminator-submission-views-resize-handle-hover-color);
+		}
+	}
+
+	&[data-view-spacing="compact"] {
+		--forminator-submission-views-cell-padding: 8px 16px;
+	}
+
+	&[data-view-layout="stripe"] {
+		#{$block}__table tbody tr:nth-child(odd) {
+			--forminator-submission-views-cell-background: var(--forminator-submission-views-row-alternate-background);
+		}
+	}
+
+	&[data-view-layout="bordered"] {
+		#{$block}__table tr > :is(th, td):not([hidden]):has(~ :is(th, td):not([hidden])) {
+			border-inline-end: var(--forminator-submission-views-cell-border);
+			border-inline-end-color: var(--forminator-submission-views-cell-border-color, inherit);
 		}
 	}
 

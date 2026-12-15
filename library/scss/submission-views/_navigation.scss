@@ -34,9 +34,10 @@
 			border: var(--forminator-submission-views-columns-border);
 			border-radius: var(--forminator-submission-views-columns-radius);
 			background: var(--forminator-submission-views-columns-background);
-			color: var(--forminator-submission-views-columns-color);
+			color: var(--forminator-submission-views-columns-color, var(--forminator-submission-views-color, inherit));
 			box-shadow: var(--forminator-submission-views-columns-shadow);
-			font-size: var(--forminator-submission-views-columns-font-size);
+			font-size: var(--forminator-submission-views-columns-font-size, var(--forminator-submission-views-font-size, inherit));
+			font-weight: var(--forminator-submission-views-font-weight, inherit);
 			line-height: var(--forminator-submission-views-columns-line-height);
 			text-align: start;
 
@@ -58,6 +59,8 @@
 				margin: 0;
 				padding: var(--forminator-submission-views-columns-item-padding);
 				color: inherit;
+				font-size: inherit;
+				font-weight: inherit;
 				overflow-wrap: anywhere;
 				cursor: pointer;
 			}
@@ -86,6 +89,7 @@
 		&__column-title {
 			margin: 0;
 			padding: var(--forminator-submission-views-columns-item-padding);
+			font-size: inherit;
 			font-weight: var(--forminator-submission-views-columns-title-font-weight);
 			color: inherit;
 		}

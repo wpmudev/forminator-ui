@@ -24,7 +24,7 @@
 		}
 
 		function detailWidth() {
-			let width = context.readWidth( 'detail-column-width', 180 );
+			let width = context.readWidth( 'detail-column-width', 96 );
 
 			// Keep translated action labels on one line without clipping the column.
 			context.table.querySelectorAll( 'tbody tr:not([hidden]) ' + context.selector + 'row-actions' ).forEach( function( actions ) {
