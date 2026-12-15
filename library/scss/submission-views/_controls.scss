@@ -180,4 +180,8 @@
 		}
 
 	}
+
+	&[data-narrow-toolbar] #{$block}__search {
+		--forminator-submission-views-search-width: 100%;
+	}
 }
