@@ -182,6 +182,13 @@
 			th[data-resizable] {
 				position: relative;
 			}
+
+			// Without an actions column, hide the outermost data-column divider.
+			&:not(:has(thead #{$block}__detail-cell)) {
+				th[data-resizable]:not(:has(~ th:not([hidden]))) #{$block}__resize-handle {
+					display: none;
+				}
+			}
 		}
 
 		&__resize-handle {
