@@ -2,6 +2,7 @@
 	// Basic control geometry; colors and backgrounds come from the host theme.
 	#{$block} {
 		&__page-status {
+			color: var(--forminator-submission-views-color, inherit);
 			margin: var(--forminator-submission-views-page-status-margin);
 		}
 
@@ -10,6 +11,8 @@
 
 			input {
 				@include _submission-views-control;
+
+				font-size: var(--forminator-submission-views-search-font-size, var(--forminator-submission-views-font-size, inherit));
 			}
 		}
 
@@ -31,6 +34,11 @@
 		&__pagination-icon,
 		&__page-size-icon {
 			@include _submission-views-icon-box;
+			color: inherit;
+
+			&::before {
+				color: inherit;
+			}
 		}
 
 		&__download {
@@ -49,8 +57,24 @@
 
 		&__pagination {
 			button {
+				&::before,
+				&::after,
+				#{$block}__pagination-icon > i,
+				#{$block}__pagination-icon > i::before,
+				#{$block}__pagination-icon > i::after {
+					color: inherit;
+				}
+
 				padding: var(--forminator-submission-views-pagination-button-padding);
 			}
+		}
+	}
+
+	#{$block}__search input {
+		background: var(--forminator-submission-views-search-background, revert);
+
+		&::placeholder {
+			color: var(--forminator-submission-views-search-placeholder-color, revert);
 		}
 	}
 
@@ -66,10 +90,15 @@
 
 	#{$block} {
 		&__footer {
-			font-size: var(--forminator-submission-views-footer-font-size);
+			color: var(--forminator-submission-views-color, inherit);
+			font-size: var(--forminator-submission-views-footer-font-size, var(--forminator-submission-views-font-size, inherit));
+			font-weight: var(--forminator-submission-views-font-weight, inherit);
 			line-height: var(--forminator-submission-views-line-height);
 
 			> label {
+				color: inherit;
+				font-size: inherit;
+				font-weight: inherit;
 				display: inline-flex;
 				flex-wrap: wrap;
 				align-items: center;
@@ -104,7 +133,8 @@
 						border-color: var(--forminator-submission-views-page-size-border-color, inherit);
 						border-width: var(--forminator-submission-views-page-size-border-width, inherit);
 						box-shadow: none;
-						color: var(--forminator-submission-views-page-size-color, inherit);
+						color: var(--forminator-submission-views-page-size-color, var(--forminator-submission-views-color, inherit));
+						font-weight: var(--forminator-submission-views-font-weight, inherit);
 						font-size: var(--forminator-submission-views-footer-font-size);
 						line-height: var(--forminator-submission-views-line-height);
 						cursor: pointer;
@@ -149,5 +179,9 @@
 			}
 		}
 
+	}
+
+	&[data-narrow-toolbar] #{$block}__search {
+		--forminator-submission-views-search-width: 100%;
 	}
 }

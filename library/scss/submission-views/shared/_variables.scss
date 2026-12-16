@@ -22,7 +22,7 @@
 	--forminator-submission-views-alert-neutral-color: #135e96;
 	// Typography.
 	--forminator-submission-views-font-size: 16px;
-	--forminator-submission-views-line-height: 24px;
+	--forminator-submission-views-line-height: 1.5;
 	--forminator-submission-views-font-weight: 400;
 	--forminator-submission-views-header-font-size: 15px;
 	--forminator-submission-views-header-font-weight: 500;
@@ -42,6 +42,8 @@
 	--forminator-submission-views-control-gap: 8px;
 	--forminator-submission-views-cell-padding: 16px;
 	--forminator-submission-views-row-background: transparent;
+	--forminator-submission-views-row-overlay: transparent;
+	--forminator-submission-views-row-alternate-background: rgba(0, 0, 0, 0.04);
 	--forminator-submission-views-cell-border: 1px solid;
 	--forminator-submission-views-frame-border: 1px solid;
 	--forminator-submission-views-control-padding: 8px 12px;
@@ -51,7 +53,7 @@
 	--forminator-submission-views-table-max-height: 100%;
 	--forminator-submission-views-table-min-width: 0px;
 	--forminator-submission-views-column-min-width: 200px;
-	--forminator-submission-views-detail-column-width: 180px;
+	--forminator-submission-views-detail-column-width: 96px;
 	--forminator-submission-views-resize-handle-display: block;
 	--forminator-submission-views-resize-divider-width: 1px;
 	--forminator-submission-views-resize-handle-color: color-mix(in srgb, currentColor 20%, transparent);
@@ -139,8 +141,8 @@
 	--forminator-submission-views-tooltip-radius: 8px;
 	--forminator-submission-views-tooltip-shadow: 0 4px 12px rgb(0 0 0 / 30%);
 	--forminator-submission-views-tooltip-transition-duration: 150ms;
-	// Override these surfaces for themes without a WordPress background preset.
-	--forminator-submission-views-surface: var(--wp--preset--color--base, Canvas);
+	// Default opaque surface for panels and sticky cells.
+	--forminator-submission-views-surface: #fff;
 	--forminator-submission-views-sticky-shadow: 0 5px 20px 0 rgba(0, 0, 0, 0.1),
 		0 5px 20px 0 rgba(0, 0, 0, 0.1);
 	--forminator-submission-views-panel-shadow: 0 5px 20px 0 rgba(0, 0, 0, 0.1);
@@ -159,27 +161,41 @@
 	--forminator-submission-views-data-column-count: 0;
 	--forminator-submission-views-cell-background: transparent;
 	--forminator-submission-views-header-background: transparent;
+	--forminator-submission-views-actions-header-background: transparent;
 	--forminator-submission-views-detail-background: transparent;
 	--forminator-submission-views-backdrop: transparent;
 	--forminator-submission-views-field-padding: 0;
 	--forminator-submission-views-group-padding: 16px;
-	--forminator-submission-views-button-icon-size: 20px;
+	--forminator-submission-views-button-icon-size: max(
+		16px,
+		calc(var(--forminator-submission-views-button-font-size, 18px) + 2px)
+	);
 	--forminator-submission-views-page-filter-gap: 4px;
 	--forminator-submission-views-page-size-padding: 4px;
-	--forminator-submission-views-page-size-padding-inline: 0 20px;
+	--forminator-submission-views-page-size-padding-inline: 0
+		calc(
+			var(--forminator-submission-views-page-size-icon-size) +
+			var(--forminator-submission-views-page-size-icon-offset) +
+			var(--forminator-submission-views-page-size-icon-gap)
+		);
 	--forminator-submission-views-page-size-border: 0;
 	--forminator-submission-views-page-size-radius: 1px;
 	--forminator-submission-views-page-size-background: transparent;
-	--forminator-submission-views-page-size-icon-size: 16px;
+	--forminator-submission-views-page-size-icon-size: max(
+		16px,
+		calc(var(--forminator-submission-views-footer-font-size, 18px) + 2px)
+	);
 	--forminator-submission-views-background: transparent;
-	--forminator-submission-views-panel-background: var(--forminator-submission-views-surface);
+	--forminator-submission-views-panel-background: #fff;
 	--forminator-submission-views-panel-header-border: 1px solid var(--forminator-submission-views-sidebar-border-color);
 	// Additional layout customization.
 	--forminator-submission-views-search-width: 240px;
 	--forminator-submission-views-page-status-margin: 0 4px;
 	--forminator-submission-views-page-size-icon-offset: 4px;
+	--forminator-submission-views-page-size-icon-gap: 0px;
 	--forminator-submission-views-columns-checkbox-margin: 2px 0;
 	--forminator-submission-views-resize-handle-width: 12px;
+	--forminator-submission-views-resize-focus-color: currentColor;
 	--forminator-submission-views-resize-divider-height: 24px;
 	--forminator-submission-views-sidebar-border-width: 1px;
 	--forminator-submission-views-delete-button-border-width: 1px;

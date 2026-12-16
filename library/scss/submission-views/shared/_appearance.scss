@@ -1,0 +1,25 @@
+// Overrides for views with appearance customization.
+// Keep default theme behavior in the component partials.
+@mixin submission-views-appearance($block) {
+	&[data-appearance-customized="true"] {
+		#{$block}__search input:focus,
+		button:focus {
+			transition: none;
+		}
+
+		#{$block}__search input:focus-visible {
+			outline: 2px solid var(--forminator-submission-views-search-border-color, var(--forminator-submission-views-resize-focus-color));
+			outline-offset: 2px;
+			box-shadow: none;
+		}
+
+		#{$block}__download > button:focus-visible,
+		#{$block}__columns > button:focus-visible,
+		#{$block}__pagination > button:focus-visible,
+		#{$block}__close:focus-visible {
+			outline: 2px solid var(--forminator-submission-views-button-border-color, currentColor);
+			outline-offset: 2px;
+			box-shadow: none;
+		}
+	}
+}

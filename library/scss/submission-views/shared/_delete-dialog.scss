@@ -16,7 +16,8 @@
 			border-radius: var(--forminator-submission-views-delete-dialog-radius);
 			background: var(--forminator-submission-views-delete-dialog-background);
 			color: var(--forminator-submission-views-delete-dialog-color);
-			font-size: var(--forminator-submission-views-delete-dialog-font-size);
+			font-size: var(--forminator-submission-views-delete-dialog-font-size, var(--forminator-submission-views-font-size, inherit));
+			font-weight: var(--forminator-submission-views-font-weight, inherit);
 			line-height: var(--forminator-submission-views-delete-dialog-line-height);
 			text-align: start;
 			opacity: 0;
@@ -99,7 +100,8 @@
 			width: 100%;
 
 			button {
-				font-size: var(--forminator-submission-views-delete-dialog-font-size);
+				font-size: var(--forminator-submission-views-delete-dialog-font-size, var(--forminator-submission-views-font-size, inherit));
+			font-weight: var(--forminator-submission-views-font-weight, inherit);
 				line-height: var(--forminator-submission-views-delete-dialog-line-height);
 				margin: 0;
 				padding: var(--forminator-submission-views-delete-button-padding);

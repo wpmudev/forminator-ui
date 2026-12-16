@@ -5,8 +5,8 @@
 		window.FUI = {};
 	}
 
-	FUI._submissionViews = FUI._submissionViews || {};
-	FUI._submissionViews.layout = function( context ) {
+	FUI._submissionViewsTable = FUI._submissionViewsTable || {};
+	FUI._submissionViewsTable.layout = function( context ) {
 
 		// Table layout and overflow.
 		function readWidth( name, fallback ) {
@@ -24,7 +24,7 @@
 		}
 
 		function detailWidth() {
-			let width = context.readWidth( 'detail-column-width', 180 );
+			let width = context.readWidth( 'detail-column-width', 96 );
 
 			// Keep translated action labels on one line without clipping the column.
 			context.table.querySelectorAll( 'tbody tr:not([hidden]) ' + context.selector + 'row-actions' ).forEach( function( actions ) {
@@ -102,6 +102,7 @@
 			context.table.style.setProperty( '--forminator-submission-views-action-column-width', visibleHeaders.some( header => ! context.isDataColumn( header ) ) ? actionWidth + 'px' : '0px' );
 			context.table.style.tableLayout = 'fixed';
 			context.table.style.width = Math.max( context.scroll.clientWidth, totalWidth ) + 'px';
+			context.view.toggleAttribute( 'data-narrow-toolbar', 480 >= context.view.clientWidth );
 			context.updateScrollState();
 		}
 

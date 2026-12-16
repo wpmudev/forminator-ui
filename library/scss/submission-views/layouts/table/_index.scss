@@ -1,0 +1,11 @@
+// Only Table views need column, action-cell and column-menu styles.
+@import "../../shared/mixins";
+@import "table";
+@import "columns";
+
+@include body-class(submission-views, no-theme) {
+	$block: ".forminator-submission-views";
+
+	@include submission-views-table($block);
+	@include submission-views-navigation($block);
+}

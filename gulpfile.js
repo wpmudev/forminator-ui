@@ -140,24 +140,32 @@ library.watch.scripts.poll = [
 	library.source.scripts + 'poll-chart.js'
 ];
 
-library.watch.scripts.submissionViews = [
+library.watch.scripts.submissionViewsShared = [
 	library.source.scripts + 'helpers/urls.js',
 	library.source.scripts + 'helpers/notices.js',
 	library.source.scripts + 'helpers/csv.js',
-	library.source.scripts + 'submission-views/events.js',
-	library.source.scripts + 'submission-views/table-lifecycle.js',
-	library.source.scripts + 'submission-views/feedback.js',
-	library.source.scripts + 'submission-views/layout.js',
-	library.source.scripts + 'submission-views/resizing.js',
-	library.source.scripts + 'submission-views/fields.js',
-	library.source.scripts + 'submission-views/sidebar.js',
-	library.source.scripts + 'submission-views/pagination.js',
-	library.source.scripts + 'submission-views/columns.js',
-	library.source.scripts + 'submission-views/deletion.js',
-	library.source.scripts + 'submission-views/csv.js',
-	library.source.scripts + 'submission-views/controls.js',
+	library.source.scripts + 'submission-views/shared/events.js',
+	library.source.scripts + 'submission-views/shared/feedback.js',
+	library.source.scripts + 'submission-views/shared/fields.js',
+	library.source.scripts + 'submission-views/shared/sidebar.js',
+	library.source.scripts + 'submission-views/shared/pagination.js',
+	library.source.scripts + 'submission-views/shared/deletion.js',
+	library.source.scripts + 'submission-views/shared/csv.js',
 	library.source.scripts + 'submission-views.js'
 ];
+
+library.watch.scripts.submissionViewsTable = [
+	library.source.scripts + 'submission-views/layouts/table/lifecycle.js',
+	library.source.scripts + 'submission-views/layouts/table/layout.js',
+	library.source.scripts + 'submission-views/layouts/table/resizing.js',
+	library.source.scripts + 'submission-views/layouts/table/columns.js',
+	library.source.scripts + 'submission-views/layouts/table/controls.js',
+	library.source.scripts + 'submission-views/layouts/table/controller.js'
+];
+
+library.watch.scripts.submissionViews = library.watch.scripts.submissionViewsShared.concat(
+	library.watch.scripts.submissionViewsTable
+);
 
 library.watch.scripts.select2 = [
 	library.source.scripts + 'select2.full.js'
@@ -300,7 +308,7 @@ function buildLibraryStyles( sources ) {
 }
 
 gulp.task( 'library:styles', () => buildLibraryStyles( library.watch.styles ) );
-gulp.task( 'library:styles:views', () => buildLibraryStyles( library.source.styles + 'forminator-submission-views.scss' ) );
+gulp.task( 'library:styles:views', () => buildLibraryStyles( library.source.styles + 'forminator-submission-views*.scss' ) );
 gulp.task( 'library:styles:icons', () => buildLibraryStyles( library.source.styles + 'forminator-icons.scss' ) );
 
 // Build scripts
@@ -360,14 +368,14 @@ gulp.task( 'library:scripts:form', function( cb ) {
 	], cb );
 });
 
-gulp.task( 'library:scripts:submission-views', function( cb ) {
+function buildSubmissionViewScripts( sources, filename, cb ) {
 
 	pump([
-		gulp.src( library.watch.scripts.submissionViews ),
+		gulp.src( sources ),
 		eslint(),
 		eslint.format(),
 		eslint.failAfterError(),
-		concat( 'forminator-submission-views.js' ),
+		concat( filename ),
 		babel({
 			presets: [
 				[ '@babel/env', {
@@ -386,7 +394,22 @@ gulp.task( 'library:scripts:submission-views', function( cb ) {
 		gulp.dest( showcase.output.scripts ),
 		browserSync.stream()
 	], cb );
+}
+
+gulp.task( 'library:scripts:submission-views-combined', function( cb ) {
+	buildSubmissionViewScripts( library.watch.scripts.submissionViews, 'forminator-submission-views.js', cb );
 });
+
+gulp.task( 'library:scripts:submission-views-shared', function( cb ) {
+	buildSubmissionViewScripts( library.watch.scripts.submissionViewsShared, 'forminator-submission-views-shared.js', cb );
+});
+
+gulp.task( 'library:scripts:submission-views-table', function( cb ) {
+	buildSubmissionViewScripts( library.watch.scripts.submissionViewsTable, 'forminator-submission-views-table.js', cb );
+});
+
+gulp.task( 'library:scripts:submission-views', gulp.series( 'library:scripts:submission-views-shared', 'library:scripts:submission-views-table', 'library:scripts:submission-views-combined' ) );
+
 
 gulp.task( 'library:scripts:poll', function( cb ) {
 

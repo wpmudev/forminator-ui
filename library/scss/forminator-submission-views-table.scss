@@ -1,0 +1,6 @@
+@charset "UTF-8";
+
+// Standalone: intentionally does not import form themes or text resets.
+@import "mixins/body-class";
+@import "mixins/thin-scrollbar";
+@import "submission-views/layouts/table/index";
