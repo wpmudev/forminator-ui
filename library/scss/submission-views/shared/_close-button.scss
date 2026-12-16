@@ -40,7 +40,6 @@
 		&__tooltip {
 			position: absolute;
 			z-index: 2;
-			// Center on the button regardless of text direction.
 			left: 50%;
 			top: calc(100% + var(--forminator-submission-views-tooltip-offset));
 			transform: translateX(-50%);
