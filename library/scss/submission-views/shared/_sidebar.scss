@@ -80,6 +80,7 @@
 		}
 
 		&__panel-title {
+			color: var(--forminator-submission-views-panel-color, var(--forminator-submission-views-color, inherit));
 			font-weight: var(--forminator-submission-views-panel-title-font-weight);
 			font-size: var(--forminator-submission-views-panel-title-font-size);
 			line-height: var(--forminator-submission-views-panel-title-line-height);
