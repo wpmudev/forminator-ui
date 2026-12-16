@@ -37,6 +37,12 @@
 
 		&__scroll {
 			border-radius: inherit;
+
+			&:focus-visible {
+				outline: 2px solid var(--forminator-submission-views-resize-focus-color);
+				outline-offset: 2px;
+				box-shadow: none;
+			}
 			@include thin-scrollbar(
 				var(--forminator-submission-views-scrollbar-thumb),
 				var(--forminator-submission-views-scrollbar-thumb-hover),
@@ -171,6 +177,16 @@
 					text-decoration: underline;
 					color: var(--forminator-submission-views-cell-color, var(--forminator-submission-views-detail-color, inherit));
 					background: var(--forminator-submission-views-detail-background);
+
+					&[data-detail]:focus {
+						background: var(--forminator-submission-views-detail-background);
+						box-shadow: none;
+					}
+
+					&[data-detail]:focus-visible {
+						outline: 2px solid currentColor;
+						outline-offset: 2px;
+					}
 				}
 			}
 
@@ -205,6 +221,8 @@
 		}
 
 		&__resize-handle {
+			background: transparent;
+			box-shadow: none;
 			display: var(--forminator-submission-views-resize-handle-display);
 			position: absolute;
 			inset-block: 0;
@@ -218,15 +236,24 @@
 				content: "";
 				position: absolute;
 				width: var(--forminator-submission-views-resize-divider-width);
-				background: var(--forminator-submission-views-resize-handle-color);
+				background: transparent;
+				box-shadow: none;
+				border-inline-end: var(--forminator-submission-views-resize-divider-width) solid var(--forminator-submission-views-resize-handle-color);
 				height: var(--forminator-submission-views-resize-divider-height);
 				top: 50%;
-				inset-inline-end: 0;
-				transform: translateY(-50%);
+				left: 50%;
+				transform: translate(-50%, -50%);
+			}
+
+			&:focus {
+				background: transparent;
+				box-shadow: none;
 			}
 
 			&:focus-visible {
-				outline: 2px solid Highlight;
+				background: transparent;
+				box-shadow: none;
+				outline: 2px solid var(--forminator-submission-views-resize-focus-color);
 				outline-offset: -2px;
 			}
 		}
@@ -239,7 +266,8 @@
 
 		#{$block}__resize-handle:hover::after {
 			width: var(--forminator-submission-views-resize-divider-hover-width);
-			background: var(--forminator-submission-views-resize-handle-hover-color);
+			border-inline-end-width: var(--forminator-submission-views-resize-divider-hover-width);
+			border-inline-end-color: var(--forminator-submission-views-resize-handle-hover-color);
 		}
 	}
 

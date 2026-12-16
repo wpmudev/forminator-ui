@@ -1,7 +1,9 @@
 ( function() {
 	'use strict';
 
-	FUI._submissionViews.tableLifecycle = function( context ) {
+	FUI._submissionViewsTable = FUI._submissionViewsTable || {};
+
+	FUI._submissionViewsTable.tableLifecycle = function( context ) {
 		function listenTable( target, type, handler, options ) {
 			context.tableListeners.push( context.listen( target, type, handler, options ) );
 		}

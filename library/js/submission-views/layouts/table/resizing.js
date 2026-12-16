@@ -5,8 +5,8 @@
 		window.FUI = {};
 	}
 
-	FUI._submissionViews = FUI._submissionViews || {};
-	FUI._submissionViews.resizing = function( context ) {
+	FUI._submissionViewsTable = FUI._submissionViewsTable || {};
+	FUI._submissionViewsTable.resizing = function( context ) {
 
 		// Pointer and keyboard column resizing.
 		function bindResizeHandles() {

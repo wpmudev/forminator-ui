@@ -5,8 +5,8 @@
 		window.FUI = {};
 	}
 
-	FUI._submissionViews = FUI._submissionViews || {};
-	FUI._submissionViews.columns = function( context ) {
+	FUI._submissionViewsTable = FUI._submissionViewsTable || {};
+	FUI._submissionViewsTable.columns = function( context ) {
 		function reconnectColumnOptions() {
 			const options = context.view.querySelector( '[data-columns]' );
 			const button = context.view.querySelector( '[data-columns-toggle]' );

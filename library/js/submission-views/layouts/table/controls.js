@@ -5,8 +5,8 @@
 		window.FUI = {};
 	}
 
-	FUI._submissionViews = FUI._submissionViews || {};
-	FUI._submissionViews.controls = function( context ) {
+	FUI._submissionViewsTable = FUI._submissionViewsTable || {};
+	FUI._submissionViewsTable.controls = function( context ) {
 
 		// Controls request data actions; Forminator owns result rendering and exports.
 		function requestDetail( event, trigger ) {

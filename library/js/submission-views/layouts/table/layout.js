@@ -5,8 +5,8 @@
 		window.FUI = {};
 	}
 
-	FUI._submissionViews = FUI._submissionViews || {};
-	FUI._submissionViews.layout = function( context ) {
+	FUI._submissionViewsTable = FUI._submissionViewsTable || {};
+	FUI._submissionViewsTable.layout = function( context ) {
 
 		// Table layout and overflow.
 		function readWidth( name, fallback ) {

@@ -1,15 +1,14 @@
-// Component partials define scoped mixins; this file assembles the Views layout.
+// Shared styles used by every submission view layout.
 @import "mixins";
 @import "variables";
 @import "base";
 @import "loading";
 @import "alert";
 @import "controls";
-@import "table";
-@import "navigation";
 @import "sidebar";
 @import "close-button";
 @import "delete-dialog";
+@import "appearance";
 
 @include body-class(submission-views, no-theme) {
 	$block: ".forminator-submission-views";
@@ -19,9 +18,8 @@
 	@include submission-views-loading($block);
 	@include submission-views-alert($block);
 	@include submission-views-controls($block);
-	@include submission-views-table($block);
-	@include submission-views-navigation($block);
 	@include submission-views-sidebar($block);
 	@include submission-views-close-button($block);
 	@include submission-views-delete-dialog($block);
+	@include submission-views-appearance($block);
 }
