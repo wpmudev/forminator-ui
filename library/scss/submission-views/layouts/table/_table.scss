@@ -226,7 +226,8 @@
 			display: var(--forminator-submission-views-resize-handle-display);
 			position: absolute;
 			inset-block: 0;
-			inset-inline-end: 0;
+			inset-inline-end: calc(var(--forminator-submission-views-resize-handle-width) / -2);
+			z-index: 1;
 			width: var(--forminator-submission-views-resize-handle-width);
 			cursor: col-resize;
 			touch-action: none;
