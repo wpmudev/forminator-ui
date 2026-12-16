@@ -1,5 +1,11 @@
 # Change Log
 
+## 1.14.4
+
+### Patch Changes
+
+- [#218](https://github.com/wpmudev/forminator-ui/pull/218) [`8fe71e3`](https://github.com/wpmudev/forminator-ui/commit/8fe71e39b62050eccd8cd3754bb11185ae9635e6) Thanks [@creador-dev](https://github.com/creador-dev)! - Improve Form Views appearance customization and focus styles, and separate shared and Table assets while preserving combined bundles.
+
 ## 1.14.3
 
 ### Patch Changes
