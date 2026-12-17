@@ -85,9 +85,9 @@
 			return true;
 		}
 
-		function requestExport() {
+		function requestExport( event, button ) {
 			context.emit( 'export', {
-				format: 'csv'
+				format: button && button.dataset.download || 'csv'
 			});
 		}
 
