@@ -27,7 +27,12 @@
 			inset-inline-end: 0;
 			top: calc(100% + var(--forminator-submission-views-columns-offset));
 			z-index: 10;
-			width: min(var(--forminator-submission-views-columns-width), calc(100vw - 2 * var(--forminator-submission-views-columns-viewport-gutter)));
+			width: var(--forminator-submission-views-columns-width);
+			--forminator-submission-views-dropdown-limit: min(
+				var(--forminator-submission-views-columns-width),
+				var(--forminator-submission-views-dropdown-available-width, 100vw)
+			);
+			max-width: var(--forminator-submission-views-dropdown-limit);
 			max-height: min(var(--forminator-submission-views-columns-max-height), 60vh);
 			overflow-y: auto;
 			padding: var(--forminator-submission-views-columns-padding);
@@ -96,7 +101,7 @@
 		}
 		&__export-options {
 			width: var(--forminator-submission-views-export-width);
-			min-width: min(var(--forminator-submission-views-export-min-width), calc(100vw - 2 * var(--forminator-submission-views-columns-viewport-gutter)));
+			min-width: min(var(--forminator-submission-views-export-min-width), var(--forminator-submission-views-dropdown-limit));
 
 			> button {
 				display: block;

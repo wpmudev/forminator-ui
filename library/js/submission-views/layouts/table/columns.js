@@ -66,7 +66,7 @@
 
 			// Include padding and borders when fitting the menu between viewport edges.
 			options.style.boxSizing = 'border-box';
-			options.style.maxWidth = Math.max( 0, document.documentElement.clientWidth - 2 * gutter ) + 'px';
+			options.style.setProperty( '--forminator-submission-views-dropdown-available-width', Math.max( 0, document.documentElement.clientWidth - 2 * gutter ) + 'px' );
 			options.style.transform = '';
 			const bounds = options.getBoundingClientRect();
 			if ( 'function' === typeof options.showPopover && options.matches( ':popover-open' ) ) {
