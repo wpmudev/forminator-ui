@@ -32,8 +32,6 @@
 		context.sidebarDelete = context.panel ? context.panel.querySelector( '[data-delete]' ) : null;
 		context.panelBody = context.view.querySelector( context.selector + 'panel-body' );
 		context.columnOptions = context.view.querySelector( '[data-columns]' );
-		context.columnsButton = context.view.querySelector( '[data-columns-toggle]' );
-		context.originalColumnStyle = context.columnOptions ? context.columnOptions.getAttribute( 'style' ) : null;
 		if ( ! context.table || ! context.table.tHead || ! context.table.tHead.rows.length || ! context.scroll ) {
 			return;
 		}
@@ -137,15 +135,7 @@
 			if ( context.deleteDialog && context.deleteDialog.open ) {
 				context.deleteDialog.close();
 			}
-			context.setColumnOptionsOpen( false, false );
-			if ( context.columnOptions ) {
-				delete context.columnOptions.dataset.placement;
-				if ( null === context.originalColumnStyle ) {
-					context.columnOptions.removeAttribute( 'style' );
-				} else {
-					context.columnOptions.setAttribute( 'style', context.originalColumnStyle );
-				}
-			}
+			context.closeDropdown();
 			clearTimeout( context.closeTimer );
 			context.releaseTable();
 			context.directionObserver.disconnect();
