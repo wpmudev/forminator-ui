@@ -29,7 +29,7 @@
 				source: fromSidebar ? 'sidebar' : 'table'
 			};
 			context.deleteConfirmed = false;
-			context.setColumnOptionsOpen( false, false );
+			context.closeDropdown();
 			context.deleteDialog.dataset.state = 'closed';
 			context.deleteDialog.showModal();
 

@@ -9,22 +9,10 @@
 	FUI._submissionViewsTable.columns = function( context ) {
 		function reconnectColumnOptions() {
 			const options = context.view.querySelector( '[data-columns]' );
-			const button = context.view.querySelector( '[data-columns-toggle]' );
-			if ( options !== context.columnOptions || button !== context.columnsButton ) {
-				context.setColumnOptionsOpen( false, false );
-				if ( context.columnOptions ) {
-					delete context.columnOptions.dataset.placement;
-					if ( null === context.originalColumnStyle ) {
-						context.columnOptions.removeAttribute( 'style' );
-					} else {
-						context.columnOptions.setAttribute( 'style', context.originalColumnStyle );
-					}
-				}
-				context.columnOptions = options;
-				context.columnsButton = button;
-				context.originalColumnStyle = options ? options.getAttribute( 'style' ) : null;
-				context.setColumnOptionsOpen( false, false );
+			if ( active && ! context.view.contains( active.options ) ) {
+				closeDropdown();
 			}
+			context.columnOptions = options;
 			context.originalColumnDisabled.forEach( function( disabled, input ) {
 				if ( ! options || ! options.contains( input ) ) {
 					input.disabled = disabled;
@@ -33,90 +21,102 @@
 			});
 		}
 
-		function setColumnOptionsOpen( open, restoreFocus ) {
-			if ( ! context.columnOptions || ! context.columnsButton ) {
+		let active = null;
+
+		function closeDropdown( restoreFocus = false ) {
+			if ( ! active ) {
 				return;
 			}
-			const options = context.columnOptions;
-			if ( 'function' === typeof options.showPopover ) {
-				if ( open && options.hidden ) {
-					context.originalColumnsPopover = options.getAttribute( 'popover' );
-					options.setAttribute( 'popover', 'manual' );
-					options.hidden = false;
-					options.showPopover();
-				} else if ( ! open && ! options.hidden ) {
-					options.hidePopover();
-					if ( null === context.originalColumnsPopover ) {
-						options.removeAttribute( 'popover' );
-					} else {
-						options.setAttribute( 'popover', context.originalColumnsPopover );
-					}
+			const { button, options, style, popover } = active;
+			active = null;
+			if ( 'function' === typeof options.hidePopover ) {
+				options.hidePopover();
+				if ( null === popover ) {
+					options.removeAttribute( 'popover' );
+				} else {
+					options.setAttribute( 'popover', popover );
 				}
 			}
-			context.columnOptions.hidden = ! open;
-			context.columnsButton.setAttribute( 'aria-expanded', String( open ) );
-			if ( open ) {
-				context.positionColumnOptions();
-				const checkbox = context.columnOptions.querySelector( 'input:not(:disabled)' );
-				if ( checkbox ) {
-					checkbox.focus({
-						preventScroll: true
-					});
-				}
-			} else if ( restoreFocus ) {
-				context.columnsButton.focus();
+			options.hidden = true;
+			delete options.dataset.placement;
+			if ( null === style ) {
+				options.removeAttribute( 'style' );
+			} else {
+				options.setAttribute( 'style', style );
+			}
+			button.setAttribute( 'aria-expanded', 'false' );
+			if ( restoreFocus ) {
+				button.focus();
 			}
 		}
 
-		function positionColumnOptions() {
-			if ( ! context.columnOptions || ! context.columnsButton || context.columnOptions.hidden ) {
+		function positionDropdown() {
+			if ( ! active ) {
 				return;
 			}
-			const anchor = context.columnsButton.getBoundingClientRect();
+			const { button, options } = active;
+			const anchor = button.getBoundingClientRect();
 			const gap = Math.max( 0, context.readWidth( 'columns-offset', 8 ) );
 			const gutter = Math.max( 0, context.readWidth( 'columns-viewport-gutter', 16 ) );
 			const below = window.innerHeight - anchor.bottom - gap - gutter;
 			const above = anchor.top - gap - gutter;
 			const placeAbove = 200 > below && above > below;
-			context.columnOptions.dataset.placement = placeAbove ? 'top' : 'bottom';
-			context.columnOptions.style.maxHeight = Math.max( 0, Math.min( context.readWidth( 'columns-max-height', 360 ), placeAbove ? above : below ) ) + 'px';
+			options.dataset.placement = placeAbove ? 'top' : 'bottom';
+			options.style.maxHeight = Math.max( 0, Math.min( context.readWidth( 'columns-max-height', 360 ), placeAbove ? above : below ) ) + 'px';
 
 			// Include padding and borders when fitting the menu between viewport edges.
-			context.columnOptions.style.boxSizing = 'border-box';
-			context.columnOptions.style.minWidth = '0';
-			context.columnOptions.style.maxWidth = Math.max( 0, document.documentElement.clientWidth - 2 * gutter ) + 'px';
-			context.columnOptions.style.transform = '';
-			const bounds = context.columnOptions.getBoundingClientRect();
-			if ( 'function' === typeof context.columnOptions.showPopover && context.columnOptions.matches( ':popover-open' ) ) {
-				const rtl = 'rtl' === window.getComputedStyle( context.columnsButton ).direction;
+			options.style.boxSizing = 'border-box';
+			options.style.maxWidth = Math.max( 0, document.documentElement.clientWidth - 2 * gutter ) + 'px';
+			options.style.transform = '';
+			const bounds = options.getBoundingClientRect();
+			if ( 'function' === typeof options.showPopover && options.matches( ':popover-open' ) ) {
+				const rtl = 'rtl' === window.getComputedStyle( button ).direction;
 				const left = rtl ? anchor.left : anchor.right - bounds.width;
-				context.columnOptions.style.left = Math.max( gutter, Math.min( left, document.documentElement.clientWidth - gutter - bounds.width ) ) + 'px';
-				context.columnOptions.style.top = ( placeAbove ? anchor.top - gap - bounds.height : anchor.bottom + gap ) + 'px';
+				options.style.left = Math.max( gutter, Math.min( left, document.documentElement.clientWidth - gutter - bounds.width ) ) + 'px';
+				options.style.top = ( placeAbove ? anchor.top - gap - bounds.height : anchor.bottom + gap ) + 'px';
 				return;
 			}
 			const offset = Math.max( gutter - bounds.left, Math.min( 0, document.documentElement.clientWidth - gutter - bounds.right ) );
-			context.columnOptions.style.transform = 'translateX(' + offset + 'px)';
+			options.style.transform = 'translateX(' + offset + 'px)';
 		}
 
-		function toggleColumnOptions() {
-			if ( context.columnOptions ) {
-				context.setColumnOptionsOpen( context.columnOptions.hidden, false );
-			}
-		}
-
-		function dismissColumnOptions( event ) {
-			if ( ! context.columnOptions || ! context.columnsButton || context.columnOptions.hidden ) {
+		function toggleDropdown( event, button ) {
+			const options = button.hasAttribute( 'data-columns-toggle' ) ? context.columnOptions : context.view.querySelector( '[data-export-options]' );
+			const closing = active && active.button === button;
+			closeDropdown();
+			if ( closing || ! options ) {
 				return;
 			}
-			if ( ! context.columnOptions.contains( event.target ) && ! context.columnsButton.contains( event.target ) ) {
-				context.setColumnOptionsOpen( false, false );
+			active = { button, options, style: options.getAttribute( 'style' ), popover: options.getAttribute( 'popover' ) };
+			options.hidden = false;
+			if ( 'function' === typeof options.showPopover ) {
+				options.setAttribute( 'popover', 'manual' );
+				options.showPopover();
+			}
+			button.setAttribute( 'aria-expanded', 'true' );
+			positionDropdown();
+			const first = options.querySelector( 'input:enabled, button:enabled' );
+			if ( first ) {
+				first.focus({ preventScroll: true });
 			}
 		}
 
-		function handleColumnOptionsKeydown( event ) {
-			if ( 'Escape' === event.key && context.columnOptions && ! context.columnOptions.hidden ) {
+		function handleDropdownClick( event, options ) {
+			if ( active && active.options === options && event.target.closest( 'button, input, a' ) ) {
+				closeDropdown( true );
+			}
+		}
+
+		function dismissDropdown( event ) {
+			if ( active && ! active.options.contains( event.target ) && ! active.button.contains( event.target ) ) {
+				closeDropdown();
+			}
+		}
+
+		function handleDropdownKeydown( event ) {
+			if ( active && 'Escape' === event.key ) {
 				event.preventDefault();
-				context.setColumnOptionsOpen( false, true );
+				closeDropdown( true );
 			}
 		}
 
@@ -174,11 +174,12 @@
 
 		Object.assign( context, {
 			reconnectColumnOptions,
-			setColumnOptionsOpen,
-			positionColumnOptions,
-			toggleColumnOptions,
-			dismissColumnOptions,
-			handleColumnOptionsKeydown,
+			closeDropdown,
+			positionDropdown,
+			toggleDropdown,
+			handleDropdownClick,
+			dismissDropdown,
+			handleDropdownKeydown,
 			setColumnVisible,
 			updateColumnOptions,
 			changeColumnVisibility

@@ -94,5 +94,28 @@
 			font-weight: var(--forminator-submission-views-columns-title-font-weight);
 			color: inherit;
 		}
+		&__export-options {
+			width: var(--forminator-submission-views-export-width);
+			min-width: min(var(--forminator-submission-views-export-min-width), calc(100vw - 2 * var(--forminator-submission-views-columns-viewport-gutter)));
+
+			> button {
+				display: block;
+				width: 100%;
+				margin: 0;
+				padding: var(--forminator-submission-views-export-item-padding);
+				border: 0;
+				border-radius: var(--forminator-submission-views-export-item-radius);
+				background: transparent;
+				color: inherit;
+				font: inherit;
+				text-align: start;
+				cursor: pointer;
+
+				&:hover, &:focus-visible {
+					background: var(--forminator-submission-views-export-item-hover-background);
+				}
+			}
+		}
+
 	}
 }

@@ -36,15 +36,16 @@
 		function bindControlEvents() {
 			context.delegate( 'click', '[data-detail]', context.requestDetail );
 			context.delegate( 'click', '[data-delete]', context.requestDelete );
-			context.listen( window, 'resize', context.positionColumnOptions );
-			context.listen( document, 'scroll', context.positionColumnOptions, { capture: true, passive: true });
-			context.listen( document, 'pointerdown', context.dismissColumnOptions );
-			context.listen( document, 'focusin', context.dismissColumnOptions );
-			context.listen( context.view, 'keydown', context.handleColumnOptionsKeydown );
+			context.listen( window, 'resize', context.positionDropdown );
+			context.listen( document, 'scroll', context.positionDropdown, { capture: true, passive: true });
+			context.listen( document, 'pointerdown', context.dismissDropdown );
+			context.listen( document, 'focusin', context.dismissDropdown );
+			context.listen( context.view, 'keydown', context.handleDropdownKeydown );
 			context.delegate( 'input', '[type="search"]', context.requestSearch );
 			context.delegate( 'change', '[data-page-size]', context.requestPageSize );
 			context.delegate( 'click', '[data-page]', context.requestPage );
-			context.delegate( 'click', '[data-columns-toggle]', context.toggleColumnOptions );
+			context.delegate( 'click', '[data-columns-toggle], [data-export-toggle]', context.toggleDropdown );
+			context.delegate( 'click', '[data-close-on-click="true"]', context.handleDropdownClick );
 			context.delegate( 'change', '[data-column]', context.changeColumnVisibility );
 			context.delegate( 'click', '[data-download]', context.requestExport );
 		}

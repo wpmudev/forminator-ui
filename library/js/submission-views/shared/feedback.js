@@ -178,7 +178,7 @@
 			context.loading = value;
 			context.view.classList.toggle( context.loadingClass, context.loading );
 			if ( context.loading ) {
-				context.setColumnOptionsOpen( false, false );
+				context.closeDropdown();
 				context.stopResizing();
 				context.loadingFocus = document.activeElement;
 				context.view.setAttribute( 'aria-busy', 'true' );

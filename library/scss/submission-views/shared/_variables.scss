@@ -60,6 +60,11 @@
 	--forminator-submission-views-resize-divider-hover-width: 2px;
 	--forminator-submission-views-resize-handle-hover-color: color-mix(in srgb, currentColor 40%, transparent);
 	// Column dropdown and row actions.
+	--forminator-submission-views-export-width: max-content;
+	--forminator-submission-views-export-min-width: 160px;
+	--forminator-submission-views-export-item-padding: var(--forminator-submission-views-columns-item-padding);
+	--forminator-submission-views-export-item-radius: 4px;
+	--forminator-submission-views-export-item-hover-background: rgba(0, 0, 0, .06);
 	--forminator-submission-views-columns-width: 280px;
 	--forminator-submission-views-columns-max-height: 360px;
 	--forminator-submission-views-columns-background: #fff;
