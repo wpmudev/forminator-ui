@@ -5321,17 +5321,9 @@
 					var translations = {};
 					var messageKeys = {
 						errorLoading: 'loaded_error',
-						inputTooLong: 'input_too_long',
-						inputTooShort: 'input_too_short',
 						loadingMore: 'load_more',
-						maximumSelected: 'maximum_selected',
 						noResults: 'no_result_found',
 						searching: 'searching'
-					};
-					var counts = {
-						inputTooLong: function (args) { return args.input.length - args.maximum; },
-						inputTooShort: function (args) { return args.minimum - args.input.length; },
-						maximumSelected: function (args) { return args.maximum; }
 					};
 
 					$.each(messageKeys, function (key, messageKey) {
@@ -5342,8 +5334,8 @@
 								message = Utils.escapeMarkup(message);
 							}
 
-							translations[key] = function (args) {
-								return counts[key] ? message.replace(/\{count\}/g, counts[key](args)) : message;
+							translations[key] = function () {
+								return message;
 							};
 						}
 					});
