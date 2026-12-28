@@ -5314,6 +5314,48 @@
 			};
 
 			Defaults.prototype.applyFromElement = function (options, $element) {
+				// Reuse Forminator's localized dropdown messages. @edited
+				var messages = window.ForminatorFront && window.ForminatorFront.select2;
+
+				if ($.isPlainObject(messages)) {
+					var translations = {};
+					var messageKeys = {
+						errorLoading: 'loaded_error',
+						inputTooLong: 'input_too_long',
+						inputTooShort: 'input_too_short',
+						loadingMore: 'load_more',
+						maximumSelected: 'maximum_selected',
+						noResults: 'no_result_found',
+						searching: 'searching'
+					};
+					var counts = {
+						inputTooLong: function (args) { return args.input.length - args.maximum; },
+						inputTooShort: function (args) { return args.minimum - args.input.length; },
+						maximumSelected: function (args) { return args.maximum; }
+					};
+
+					$.each(messageKeys, function (key, messageKey) {
+						var message = messages[messageKey];
+						if (typeof message === 'string' && message.trim()) {
+							if (key === 'loadingMore') {
+								// Escape Forminator's text before Select2 inserts it as HTML. @edited
+								message = Utils.escapeMarkup(message);
+							}
+
+							translations[key] = function (args) {
+								return counts[key] ? message.replace(/\{count\}/g, counts[key](args)) : message;
+							};
+						}
+					});
+
+					var customTranslations = this._resolveLanguage(options.language)
+						.concat(this._resolveLanguage(this.defaults.language))
+						.filter($.isPlainObject);
+
+					options.language = customTranslations.concat([translations, 'en']);
+					return options;
+				}
+
 				var optionLanguage = options.language;
 				var defaultLanguage = this.defaults.language;
 				var elementLanguage = $element.prop('lang');
